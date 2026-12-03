@@ -42,11 +42,25 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform weixin --targets w
 
 ## 安装
 
-作为 DSH Skill 使用，把 `skill/` 整个目录复制到 skills 根目录：
+作为 DSH Skill 使用，把 `skill/` 整个目录复制到 skills 根目录。DSH 默认按 rank 扫描，用户级目录是 `<DSH_HOME>/skills`（`DSH_HOME` 默认 `~/.dsh`），加进去后会被 watcher 自动识别，不用重启：
 
 ```bash
-cp -r skill ~/.doubao/skills/project-multiplatform-publisher   # macOS/Linux
-xcopy skill "%USERPROFILE%\Doubao\skills\project-multiplatform-publisher" /E /I   # Windows
+# 推荐：用仓库自带脚本同步，带文件数校验
+pwsh skill/scripts/install-skill.ps1 -Target "$HOME/.dsh/skills/project-multiplatform-publisher"
+pwsh skill/scripts/install-skill.ps1 -Target "$HOME/.dsh/skills/project-multiplatform-publisher" -DryRun   # 只看差异
+```
+
+手工复制也可以：
+
+```bash
+cp -r skill ~/.dsh/skills/project-multiplatform-publisher                    # macOS/Linux
+xcopy skill "%USERPROFILE%\.dsh\skills\project-multiplatform-publisher" /E /I  # Windows
+```
+
+装完先自检（不碰账号、不写仓库文件）：
+
+```bash
+node "$HOME/.dsh/skills/project-multiplatform-publisher/scripts/selftest.mjs"
 ```
 
 投递层需要两个外部依赖：
