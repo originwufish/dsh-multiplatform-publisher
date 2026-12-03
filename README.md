@@ -121,6 +121,7 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform wechat --mode draf
 ## 已知限制
 
 - **Wechatsync 的小红书适配器不写正文**。扩展源码（`文章同步助手 2.0.10`）里草稿模板的 `articleContent` / `desc` 恒为空字符串，只写 `articleTitle` 与图片；本文的 `note.txt` 就是给人工粘贴准备的。
+- **Wechatsync 的公众号适配器不上传正文图**。它把 `<img>` 写成 `__IMG_01__` 这类文本占位，需在微信编辑器里逐个用「图片 → 本地上传」插入；脚本检测到占位符会在 `manualStep` 里明确告警。
 - 公众号个人未认证号没有官方 draft 权限，只能走网页会话，排版差异需人工过一眼。
 - 知乎草稿接口对无专栏权限账号一律 403，不是登录态问题。
 - CSDN 有发布频率限制，失败后不要立刻重试，否则整批图片都会失败。
