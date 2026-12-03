@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-export async function publish({ pkg, dir, dryRun, targets }) {
-  const article = path.join(dir, 'article.md');
+export async function publish({ pkg, dir, platform, dryRun, targets }) {
+  const isWeixin = platform === 'weixin';
+  const article = path.join(dir, isWeixin ? 'article.html' : 'article.md');
   if (!fs.existsSync(article)) return { ok: false, error: `缺源稿：${article}` };
 
   const probe = spawnSync('wechatsync', ['--version'], { encoding: 'utf8', shell: process.platform === 'win32' });
@@ -17,7 +18,7 @@ export async function publish({ pkg, dir, dryRun, targets }) {
     };
   }
 
-  const list = (targets || process.env.WECHATSYNC_TARGETS || 'zhihu,juejin,csdn').split(',').map((s) => s.trim()).filter(Boolean);
+  const list = (targets || process.env.WECHATSYNC_TARGETS || (isWeixin ? 'weixin' : 'zhihu,juejin,csdn')).split(',').map((s) => s.trim()).filter(Boolean);
   const args = ['sync', article, '-p', list.join(',')];
   if (dryRun) args.push('--dry-run');
 

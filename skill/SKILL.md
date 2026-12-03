@@ -54,7 +54,13 @@ dist/<包名>/
 ## 阶段三：投递
 
 ```bash
+# 公众号（个人未认证号）：走 Wechatsync 网页会话，投 article.html，保留排版
+node scripts/publish.mjs --platform weixin --pkg dist/<包名> --targets weixin --no-dry-run
+
+# 知乎 / 掘金 / CSDN：投 article.md
 node scripts/publish.mjs --platform wechatsync --pkg dist/<包名> --targets zhihu,juejin,csdn
+
+# 已认证服务号：官方 draft 接口
 node scripts/publish.mjs --platform wechat --pkg dist/<包名> --mode draft --dry-run
 ```
 

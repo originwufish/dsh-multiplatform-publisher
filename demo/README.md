@@ -87,3 +87,14 @@ node ../.skills/project-multiplatform-publisher/scripts/publish.mjs --platform x
 ```
 
 以上五个平台均以 dry-run 跑通，结果追加进各自的 `publish-log.json`。真实写入需 `--no-dry-run` 且配好环境变量；`--mode publish` 还要 `--yes-publish`。
+
+## 单平台 MVP 实测（公众号，2026-12-04）
+
+一条命令把「已建好的包」推进公众号草稿箱，走 Wechatsync 网页会话（适配个人未认证号）：
+
+```bash
+node skill/scripts/check-packages.mjs demo/dist-real/port-site-wechat
+node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-wechat --platform weixin --targets weixin --no-dry-run
+```
+
+结果：`ok=true`，草稿 appmsgid 100000018；期间修掉两个坑——`publish.mjs` 增加 `weixin → wechatsync` 适配器映射，桥接层对公众号改投 `article.html` 而非 `article.md`。

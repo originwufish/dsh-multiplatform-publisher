@@ -17,7 +17,7 @@ const dryRun = !argv.includes('--no-dry-run');
 const confirmed = argv.includes('--yes-publish');
 const targets = String(arg('targets', process.env.WECHATSYNC_TARGETS || ''));
 
-const PLATFORM_DIRS = { wechat: 'wechat', csdn: 'csdn', juejin: 'juejin', zhihu: 'zhihu', xhs: 'xhs', gpages: 'gpages', wechatsync: 'csdn' };
+const PLATFORM_DIRS = { wechat: 'wechat', weixin: 'wechat', csdn: 'csdn', juejin: 'juejin', zhihu: 'zhihu', xhs: 'xhs', gpages: 'gpages', wechatsync: 'csdn' };
 const SUPPORTED = Object.keys(PLATFORM_DIRS);
 
 if (!SUPPORTED.includes(platform)) {
@@ -35,11 +35,12 @@ if (mode === 'publish' && !confirmed && !dryRun) {
 }
 
 const startedAt = new Date().toISOString();
+const ADAPTERS = { weixin: 'wechatsync' };
 let adapter;
 try {
-  adapter = await import(`./lib/publish/${platform}.mjs`);
+  adapter = await import(`./lib/publish/${ADAPTERS[platform] || platform}.mjs`);
 } catch (e) {
-  console.error(`平台适配器缺失：lib/publish/${platform}.mjs`);
+  console.error(`平台适配器缺失：lib/publish/${ADAPTERS[platform] || platform}.mjs`);
   process.exit(2);
 }
 
