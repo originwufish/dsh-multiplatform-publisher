@@ -45,6 +45,7 @@ node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-xhs --platform wec
 - 结果：✓ 6 图上传成功，标题写入，**正文为空**（页面显示 5/1000）
 - 根因：Wechatsync 扩展 2.0.10 的小红书适配器不写正文，草稿模板里 `articleContent`/`desc` 恒为空字符串（源码 `index.ts-059-rlYD.js`）
 - 处置：把 `demo/dist-real/port-site-xhs/xhs/note.txt` 粘进正文框，核对话题 5 个、图片 6 张，再点发布
+- 第二次实测（2026-12-04）：CLI 建稿 6 图成功后，用桌面接管补标题+正文并点「暂存离开」，页面提示「保存成功」，草稿完整
 - 脚本会在投递结果的 `manualStep` 字段和 stderr 里提示这一步
 
 ## 4. 知乎
