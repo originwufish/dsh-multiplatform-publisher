@@ -6,24 +6,12 @@
 
 ## 工作流
 
-```mermaid
-flowchart LR
-    P[项目目录] -->|scan-project| R[事实报告 report.json]
-    P -->|opensourceize| O[README / LICENSE / CONTRIBUTING / CI]
+![三阶段工作流](assets/workflow.png)
 
-    R --> S[源稿 article.md<br/>frontmatter: title / digest / tags]
-    S -->|build-packages| D[dist/平台包<br/>wechat · csdn · juejin · zhihu · xhs · gpages]
-    D -->|check-packages| C{校验结论}
-    C -->|有 ✗ 失败| S
-    C -->|0 失败| X[publish.mjs]
-
-    X -->|weixin| W[公众号草稿箱]
-    X -->|wechatsync| T[CSDN / 知乎 / 掘金 / 小红书]
-    X -->|gpages| G[GitHub Pages]
-
-    W --> L[publish-log.json]
-    T --> L
-```
+- **01 开源化**：扫描项目 → 补 README/LICENSE/CONTRIBUTING/CI → 敏感信息体检，只增不覆盖
+- **02 物料化**：一份源稿 → 按平台改写排版 → 出六种包 → 校验标题、图片、用语，有 `✗` 退回改稿
+- **03 投递**：复用浏览器登录态，默认只建草稿；`--no-dry-run` 才真写，`--mode publish` 还要 `--yes-publish`
+- 每步结果追加 `publish-log.json`，失败原因原样留下
 
 
 ## 特性

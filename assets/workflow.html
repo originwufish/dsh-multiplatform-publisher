@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px; height: 630px;
+    background: #f8faf6;
+    color: #173b42;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    padding: 52px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .eyebrow { font-size: 15px; letter-spacing: 2px; color: #23696a; }
+  .eyebrow::before { content: ""; display: inline-block; width: 34px; height: 1px; background: #23696a; vertical-align: middle; margin-right: 12px; }
+  h1 { font-size: 46px; font-weight: 600; margin-top: 14px; letter-spacing: 1px; }
+  .sub { font-size: 16px; color: #4d6b67; margin-top: 10px; }
+  .rule { height: 1px; background: #d5e0d8; margin: 34px 0 36px; }
+
+  .flow { display: flex; align-items: flex-start; gap: 0; }
+  .stage { width: 288px; }
+  .stage .num { font-family: "Songti SC", "SimSun", serif; font-size: 46px; line-height: 1; color: #173b42; }
+  .stage .name { font-size: 19px; font-weight: 600; margin-top: 8px; }
+  .stage .desc { font-size: 13px; color: #6b7f7a; margin-top: 6px; line-height: 1.6; min-height: 42px; }
+  .items { margin-top: 16px; }
+  .item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #2c4b46; padding: 7px 0; border-top: 1px dashed #dfe8e1; }
+  .item svg { flex: none; }
+
+  .link { width: 96px; display: flex; align-items: center; justify-content: center; padding-top: 62px; }
+  .link svg { width: 66px; height: 10px; }
+
+  .gate { width: 120px; padding-top: 40px; text-align: center; }
+  .gate .box { border: 1px solid #23696a; padding: 10px 8px; font-size: 12px; line-height: 1.5; color: #23696a; }
+  .gate .box b { font-size: 13px; }
+
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 46px; border-top: 1px solid #d5e0d8; padding-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .stats { display: flex; gap: 40px; }
+  .stat .n { font-family: "Songti SC", "SimSun", serif; font-size: 30px; line-height: 1; }
+  .stat .l { font-size: 12px; color: #6b7f7a; margin-top: 6px; }
+  .repo { font-size: 12px; color: #7d918b; letter-spacing: .5px; }
+
+  /* 右侧细线插画：码头岸桥 + 稿纸 */
+  .art { position: absolute; right: 58px; top: 44px; width: 260px; opacity: .85; }
+</style>
+</head>
+<body>
+  <div class="eyebrow">DSH SKILL · 多平台分发</div>
+  <h1>一个项目，六种发法</h1>
+  <div class="sub">抽事实 → 按平台重写 → 校验 → 投递，每一段都能单独跑</div>
+  <div class="rule"></div>
+
+  <svg class="art" viewBox="0 0 260 120" fill="none" stroke="#8aa39c" stroke-width="1">
+    <path d="M8 108h244"/>
+    <path d="M28 108V56h56v52M84 108V56"/>
+    <path d="M20 56h72M28 70h56M28 84h56"/>
+    <path d="M120 108V34h64v74"/>
+    <path d="M120 34l32-18 32 18"/>
+    <path d="M152 16v-8M148 8h8"/>
+    <path d="M120 60h64M120 78h64M120 96h64"/>
+    <path d="M200 108v-26h40v26M200 82h40"/>
+    <circle cx="214" cy="94" r="4"/><circle cx="228" cy="94" r="4"/>
+  </svg>
+
+  <div class="flow">
+    <div class="stage">
+      <div class="num">01</div>
+      <div class="name">开源化</div>
+      <div class="desc">补齐仓库门面，只增不覆盖，顺带体检密钥</div>
+      <div class="items">
+        <div class="item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23696a" stroke-width="1.2"><rect x="3" y="2" width="8" height="12"/><path d="M5 5h4M5 8h4M5 11h2"/></svg>README / LICENSE</div>
+        <div class="item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23696a" stroke-width="1.2"><path d="M8 2l5 3v4c0 3-2.5 4.5-5 5-2.5-.5-5-2-5-5V5z"/></svg>CONTRIBUTING / CI</div>
+        <div class="item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23696a" stroke-width="1.2"><rect x="2" y="6" width="12" height="7"/><path d="M6 6V3h4v3"/></svg>敏感信息体检</div>
+      </div>
+    </div>
+
+    <div class="link">
+      <svg viewBox="0 0 66 10" fill="none" stroke="#9db3ac" stroke-width="1">
+        <path d="M0 5h58M52 1l6 4-6 4"/>
+      </svg>
+    </div>
+
+    <div class="stage">
+      <div class="num">02</div>
+      <div class="name">物料化</div>
+      <div class="desc">一份源稿，按平台改写排版，出各自的包</div>
+      <div class="items">
+        <div class="item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23696a" stroke-width="1.2"><rect x="3" y="2" width="10" height="12"/><path d="M5 6h6M5 9h6M5 12h3"/></svg>article.md 源稿</div>
+        <div class="item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23696a" stroke-width="1.2"><rect x="2" y="3" width="5" height="4"/><rect x="9" y="3" width="5" height="4"/><rect x="2" y="9" width="5" height="4"/><rect x="9" y="9" width="5" height="4"/></svg>dist/ 六种包</div>
+        <div class="item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23696a" stroke-width="1.2"><path d="M3 8l4 4 6-7"/></svg>校验：标题 / 图 / 用语</div>
+      </div>
+    </div>
+
+    <div class="link">
+      <svg viewBox="0 0 66 10" fill="none" stroke="#9db3ac" stroke-width="1">
+        <path d="M0 5h58M52 1l6 4-6 4"/>
+      </svg>
+    </div>
+
+    <div class="stage">
+      <div class="num">03</div>
+      <div class="name">投递</div>
+      <div class="desc">复用浏览器登录态，默认只建草稿，双开关才真发</div>
+      <div class="items">
+        <div class="item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23696a" stroke-width="1.2"><path d="M8 12V4M5 7l3-3 3 3"/></svg>公众号 / CSDN</div>
+        <div class="item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23696a" stroke-width="1.2"><path d="M8 12V4M5 7l3-3 3 3"/></svg>知乎 / 掘金 / 小红书</div>
+        <div class="item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23696a" stroke-width="1.2"><path d="M4 2h8v12H4z" stroke-width="1.2"/><path d="M6 6h4M6 9h4"/></svg>publish-log.json</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="stats">
+      <div class="stat"><div class="n">3</div><div class="l">阶段</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">平台</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">脚本</div></div>
+      <div class="stat"><div class="n">8</div><div class="l">投递适配器</div></div>
+    </div>
+    <div class="repo">github.com/originwufish/project-multiplatform-publisher</div>
+  </div>
+</body>
+</html>
