@@ -1,0 +1,57 @@
+{
+  "project": "D:\\01-开发服务\\2026-11\\平台推送skill",
+  "stack": "node",
+  "license": "MIT",
+  "dryRun": false,
+  "out": "D:\\01-开发服务\\2026-11\\平台推送skill",
+  "files": [
+    {
+      "rel": "CONTRIBUTING.md",
+      "bytes": 632,
+      "action": "create"
+    },
+    {
+      "rel": "CODE_OF_CONDUCT.md",
+      "bytes": 856,
+      "action": "create"
+    },
+    {
+      "rel": "SECURITY.md",
+      "bytes": 569,
+      "action": "create"
+    },
+    {
+      "rel": "CHANGELOG.md",
+      "bytes": 240,
+      "action": "create"
+    },
+    {
+      "rel": ".editorconfig",
+      "bytes": 246,
+      "action": "create"
+    },
+    {
+      "rel": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "bytes": 191,
+      "action": "create"
+    },
+    {
+      "rel": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "bytes": 136,
+      "action": "create"
+    },
+    {
+      "rel": ".github/pull_request_template.md",
+      "bytes": 115,
+      "action": "create"
+    },
+    {
+      "rel": ".github/workflows/ci.yml",
+      "bytes": 244,
+      "action": "create"
+    }
+  ],
+  "skipped": [],
+  "blockers": [],
+  "warnings": []
+}

@@ -80,3 +80,5 @@ node scripts/publish.mjs --platform wechat --pkg dist/<包名> --mode draft --dr
 ## 校验规则
 
 `check-packages.mjs` 输出 `✓ / ! / ✗`，有 `✗` 退出码 1。检查标题/摘要长度、图片存在、占位符与素材数一致、本地路径残留、“保证/绝对/100%”类用语、话题数、代码块数量。改稿后必须重跑到 0 失败。
+
+- 小红书正文不由 Wechatsync 写入（扩展 2.0.10 限制），投递后必须核对正文或人工粘贴 note.txt

@@ -1,0 +1,221 @@
+{
+  "root": "D:\\01-开发服务\\2026-11\\平台推送skill",
+  "scannedAt": "2026-12-03T17:04:36.768Z",
+  "name": "平台推送skill",
+  "description": "",
+  "stack": [
+    "astro.config"
+  ],
+  "counts": {
+    "markdown": 25,
+    "docs": 0,
+    "dataFiles": 39,
+    "assets": 0,
+    "code": 102
+  },
+  "readmeClaims": [
+    {
+      "number": 4,
+      "phrase": "4 张正文图、封面 900×383 | 7 通过 /"
+    },
+    {
+      "number": 4,
+      "phrase": "4 张图、1049 汉字 | 4 通过 / 0 警告"
+    },
+    {
+      "number": 5,
+      "phrase": "5 张卡 | 4 通过 / 0 警告 |"
+    },
+    {
+      "number": 10,
+      "phrase": "10 个文件，落在 `port-knowledge-ma"
+    },
+    {
+      "number": 12,
+      "phrase": "12 个文件，README 的安装/启动命令取自已存在的"
+    }
+  ],
+  "dataFiles": [
+    {
+      "file": "port-knowledge-main/src/data/article-diagrams.js",
+      "items": 49
+    },
+    {
+      "file": "port-knowledge-main/src/data/bay-knowledge.js",
+      "items": 45
+    },
+    {
+      "file": "port-knowledge-main/src/data/berthing-exercises.js",
+      "items": 11
+    },
+    {
+      "file": "port-knowledge-main/src/data/berthing-learning.js",
+      "items": 27
+    },
+    {
+      "file": "port-knowledge-main/src/data/brand-guide.js",
+      "items": 31
+    },
+    {
+      "file": "port-knowledge-main/src/data/brands-and-ports.js",
+      "items": 12
+    },
+    {
+      "file": "port-knowledge-main/src/data/cargo-bulk-profiles.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/cargo-business.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/cargo-drybulk-profiles.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/cargo-grain-profiles.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/cargo-learning.js",
+      "items": 15
+    },
+    {
+      "file": "port-knowledge-main/src/data/cargo-liquid-profiles.js",
+      "items": 66
+    },
+    {
+      "file": "port-knowledge-main/src/data/cargo-ore-profiles.js",
+      "items": 68
+    },
+    {
+      "file": "port-knowledge-main/src/data/cargo-search.js",
+      "items": 2
+    },
+    {
+      "file": "port-knowledge-main/src/data/container-journey.js",
+      "items": 20
+    },
+    {
+      "file": "port-knowledge-main/src/data/container-types.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/document-examples.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/equipment-visuals.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/grain-learning.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/infrastructure.js",
+      "items": 1
+    },
+    {
+      "file": "port-knowledge-main/src/data/it-infrastructure.js",
+      "items": 45
+    },
+    {
+      "file": "port-knowledge-main/src/data/knowledge-coverage.js",
+      "items": 25
+    },
+    {
+      "file": "port-knowledge-main/src/data/knowledge.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/learning-search.js",
+      "items": 5
+    },
+    {
+      "file": "port-knowledge-main/src/data/learning-state.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/liquid-learning.js",
+      "items": 28
+    },
+    {
+      "file": "port-knowledge-main/src/data/mineral-learning.js",
+      "items": 12
+    },
+    {
+      "file": "port-knowledge-main/src/data/port-foundations.js",
+      "items": 11
+    },
+    {
+      "file": "port-knowledge-main/src/data/port-risks.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/port-systems.js",
+      "items": 26
+    },
+    {
+      "file": "port-knowledge-main/src/data/risk-learning.js",
+      "items": 7
+    },
+    {
+      "file": "port-knowledge-main/src/data/scenarios.js",
+      "items": 162
+    },
+    {
+      "file": "port-knowledge-main/src/data/search-catalog.js",
+      "items": 8
+    },
+    {
+      "file": "port-knowledge-main/src/data/search-guides.js",
+      "items": 9
+    },
+    {
+      "file": "port-knowledge-main/src/data/search-index.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/shipment-learning.js",
+      "items": 29
+    },
+    {
+      "file": "port-knowledge-main/src/data/vessel-learning.js",
+      "items": 2
+    },
+    {
+      "file": "port-knowledge-main/src/data/vessel-types.js",
+      "items": 0
+    },
+    {
+      "file": "port-knowledge-main/src/data/yard-knowledge.js",
+      "items": 45
+    }
+  ],
+  "docs": [],
+  "dataSamples": [
+    "port-knowledge-main/src/data/article-diagrams.js",
+    "port-knowledge-main/src/data/bay-knowledge.js",
+    "port-knowledge-main/src/data/berthing-exercises.js",
+    "port-knowledge-main/src/data/berthing-learning.js",
+    "port-knowledge-main/src/data/brand-guide.js",
+    "port-knowledge-main/src/data/brands-and-ports.js",
+    "port-knowledge-main/src/data/cargo-bulk-profiles.js",
+    "port-knowledge-main/src/data/cargo-business.js",
+    "port-knowledge-main/src/data/cargo-drybulk-profiles.js",
+    "port-knowledge-main/src/data/cargo-grain-profiles.js",
+    "port-knowledge-main/src/data/cargo-learning.js",
+    "port-knowledge-main/src/data/cargo-liquid-profiles.js",
+    "port-knowledge-main/src/data/cargo-ore-profiles.js",
+    "port-knowledge-main/src/data/cargo-search.js",
+    "port-knowledge-main/src/data/container-journey.js",
+    "port-knowledge-main/src/data/container-types.js",
+    "port-knowledge-main/src/data/document-examples.js",
+    "port-knowledge-main/src/data/equipment-visuals.js",
+    "port-knowledge-main/src/data/grain-learning.js",
+    "port-knowledge-main/src/data/infrastructure.js"
+  ],
+  "keepAssets": [],
+  "warnings": []
+}

@@ -98,3 +98,9 @@ node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-wechat --platform 
 ```
 
 结果：`ok=true`，草稿 appmsgid 100000018；期间修掉两个坑——`publish.mjs` 增加 `weixin → wechatsync` 适配器映射，桥接层对公众号改投 `article.html` 而非 `article.md`。
+
+## 小红书正文限制（2026-12 实测）
+
+Wechatsync 的小红书适配器只写标题与图片，不写正文。证据：扩展 `文章同步助手 2.0.10` 的 `index.ts-059-rlYD.js` 中，草稿模板 `draftStore.desc` 与 `articleStore.articleContent` 恒为空字符串，全文件仅一处 `articleContent:` 赋值且值为空。
+
+因此 `publish.mjs --targets xiaohongshu` 返回成功只代表「图传上去了、草稿建了」，不代表正文落地。投递后必须回页面核对正文长度，或由调用方把 `note.txt` 粘进正文框。判断 403/限流之外的失败时，先看正文是否为空，再看图片。

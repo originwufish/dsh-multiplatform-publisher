@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 校验三套示例物料
+        run: |
+          node skill/scripts/check-packages.mjs demo/dist-real/port-site-wechat
+          node skill/scripts/check-packages.mjs demo/dist-real/port-site-csdn
+          node skill/scripts/check-packages.mjs demo/dist-real/port-site-xhs
+
+      - name: 扫描仓库可开源性（只出计划不写盘）
+        run: node skill/scripts/opensourceize.mjs --project . --license MIT
