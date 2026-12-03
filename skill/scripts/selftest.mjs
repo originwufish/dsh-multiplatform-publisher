@@ -59,7 +59,10 @@ for (const p of pkg) {
 }
 
 // 5. 投递 dry-run（不产生任何写入）
+const hasWechatsync = spawnSync('wechatsync', ['--version'], { encoding: 'utf8', shell: process.platform === 'win32' }).status === 0;
+if (!hasWechatsync) results.push({ name: '未装 wechatsync CLI，跳过 weixin/wechatsync 投递 dry-run（本地装好后会自动覆盖）', ok: true, skipped: true, tail: '' });
 for (const [platform, targets] of [['wechat', ''], ['weixin', 'weixin'], ['wechatsync', 'csdn,juejin,zhihu'], ['gpages', '']]) {
+  if ((platform === 'weixin' || platform === 'wechatsync') && !hasWechatsync) continue;
   const pkgDir = path.join(repoRoot, 'demo', 'dist-real', platform === 'wechat' || platform === 'weixin' ? 'port-site-wechat' : 'port-site-csdn');
   if (!fs.existsSync(pkgDir)) { check(`dryrun:${platform}`, { ok: false, out: `缺 demo 包 ${pkgDir}` }); continue; }
   const args = [path.join(scripts, 'publish.mjs'), '--pkg', pkgDir, '--platform', platform, '--mode', 'draft'];
