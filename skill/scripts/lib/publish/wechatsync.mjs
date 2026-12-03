@@ -18,6 +18,8 @@ export async function publish({ pkg, dir, platform, dryRun, targets }) {
     };
   }
 
+  const content = fs.readFileSync(article, 'utf8');
+  const imgs = isWeixin ? [...content.matchAll(/__IMG_\d{2}__/g)].map((m) => m[0]) : [];
   const list = (targets || process.env.WECHATSYNC_TARGETS || (isWeixin ? 'weixin' : 'zhihu,juejin,csdn')).split(',').map((s) => s.trim()).filter(Boolean);
   const args = ['sync', article, '-p', list.join(',')];
   if (dryRun) args.push('--dry-run');
@@ -32,14 +34,16 @@ export async function publish({ pkg, dir, platform, dryRun, targets }) {
       hint: '确认扩展已打开且端口 9527 未被占用；平台登录态失效时先 wechatsync auth',
     };
   }
+  const steps = [];
+  if (list.includes('xiaohongshu')) steps.push('小红书正文不由 Wechatsync 写入：投递后需把包内 note.txt 粘进正文框并核对话题/图片数');
+  if (imgs.length) steps.push(`公众号图片未上传（${imgs.join(' ')} 会以文字占位留在正文）：需在编辑器逐个用「图片 → 本地上传」插入 upload/ 下对应图，再保存草稿`);
+
   return {
     ok: true,
     dryRun,
     targets: list,
     output: out.slice(-800),
     note: dryRun ? 'CLI 已解析，未推送' : '已投递到各平台草稿箱，需回后台核对',
-    manualStep: list.includes('xiaohongshu')
-      ? '小红书正文不由 Wechatsync 写入：投递后需把包内 note.txt 粘进正文框并核对话题/图片数'
-      : null,
+    manualStep: steps.length ? steps.join('；') : null,
   };
 }

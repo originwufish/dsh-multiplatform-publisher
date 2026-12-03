@@ -22,9 +22,12 @@ node skill/scripts/selftest.mjs
 node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-wechat --platform weixin --targets weixin --no-dry-run
 ```
 
-- 结果：✓ 草稿，`appmsgid=100000018`（另有一条 100000017 为早期手工 CLI 测试，可删）
-- 走的是网页会话，不是官方 draft 接口；4 张正文图 + 封面随同步上传素材库
-- 已知差异：微信编辑器会把段间距重排，发布前人工过一眼
+- 结果：草稿 `appmsgid=100000018`（另有一条 100000017 为早期手工 CLI 测试，可删）
+- 走的是网页会话，不是官方 draft 接口；正文排版（标题层级、段落、链接、小标题竖线）保留正常
+- **实测问题：正文图片没有进素材库**。预览页里 4 处显示为 `__IMG_01__`…`__IMG_04__` 纯文本占位，说明 Wechatsync 只写了占位符没做图片上传
+- 修法：编辑页里逐个删掉占位符，用「图片 → 本地上传」插入 `upload/01-site-m-library.png`、`02-site-m-card.png`、`03-site-m-map.png`、`04-site-m-scenario.png`，再「保存为草稿」
+- 该情况已写进 skill：投递时检测到 `__IMG_NN__` 会在 `manualStep` 里告警，CI 自检覆盖
+- 另：微信编辑器会重排段间距，群发前人工过一眼
 
 ## 2. CSDN
 
