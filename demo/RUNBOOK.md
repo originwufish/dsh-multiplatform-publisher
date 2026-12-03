@@ -32,10 +32,9 @@ node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-wechat --platform 
 node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-csdn --platform wechatsync --targets csdn --no-dry-run
 ```
 
-- 结果：✓ 草稿 `articleId=171822899`，正文 1788 字符
-- 失败项：第 4 张 `04-site-map.png` 上传返回 `Unexpected end of JSON input`，其余 3 张成功
-- 处置：在编辑器里手动拖入该图；**不要立刻重试整批**——第二次重试触发平台限流「文章频繁发布，请稍后再试」，且导致 4 张图全失败
-- 限流后的冷却：至少隔 10 分钟再推，且优先换文章或手动补图
+- 结果：✓ 草稿 `articleId=171823105`，正文 1788 字符，**4 张图全部上传成功**
+- 首次尝试（`171822899`）第 4 张 `04-site-map.png` 返回 `Unexpected end of JSON input`；当场重试触发限流「文章频繁发布，请稍后再试」且 4 图全失败
+- 经验：限流冷却后重推同一包会新建一条完整草稿，无需手动补图；失败后停手等冷却，别连环重试
 
 ## 3. 小红书
 
@@ -72,6 +71,5 @@ node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-csdn --platform we
 
 - 知乎专栏权限
 - 小红书正文（人工一步）
-- CSDN 第 4 张图
 - 公众号正式群发前的排版确认
 - 掘金登录后首次投递
