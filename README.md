@@ -4,7 +4,27 @@
 
 不是把同一份 Markdown 复制六遍。先抽事实，再按每个平台的读者和排版重写，最后自动校验能不能发、发没发进去。
 
-![公众号成品封面](demo/dist-real/port-site-wechat/wechat/cover-design.png)
+## 工作流
+
+```mermaid
+flowchart LR
+    P[项目目录] -->|scan-project| R[事实报告 report.json]
+    P -->|opensourceize| O[README / LICENSE / CONTRIBUTING / CI]
+
+    R --> S[源稿 article.md<br/>frontmatter: title / digest / tags]
+    S -->|build-packages| D[dist/平台包<br/>wechat · csdn · juejin · zhihu · xhs · gpages]
+    D -->|check-packages| C{校验结论}
+    C -->|有 ✗ 失败| S
+    C -->|0 失败| X[publish.mjs]
+
+    X -->|weixin| W[公众号草稿箱]
+    X -->|wechatsync| T[CSDN / 知乎 / 掘金 / 小红书]
+    X -->|gpages| G[GitHub Pages]
+
+    W --> L[publish-log.json]
+    T --> L
+```
+
 
 ## 特性
 
