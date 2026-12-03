@@ -1,0 +1,77 @@
+# RUNBOOK · 真实投递记录与处置
+
+这份文件只记实测，不写设想。时间基准：2026-12-04。
+
+## 0. 前置
+
+- Node ≥ 22
+- `npm i -g @wechatsync/cli`，浏览器装 Wechatsync 扩展并登录目标平台
+- `wechatsync platforms --auth` 能看到 ✓
+
+一条命令自检，不需要任何账号、不写任何文件：
+
+```bash
+node skill/scripts/selftest.mjs
+```
+
+期望输出 `9 通过 / 0 失败`。
+
+## 1. 公众号（个人未认证号）
+
+```bash
+node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-wechat --platform weixin --targets weixin --no-dry-run
+```
+
+- 结果：✓ 草稿，`appmsgid=100000018`（另有一条 100000017 为早期手工 CLI 测试，可删）
+- 走的是网页会话，不是官方 draft 接口；4 张正文图 + 封面随同步上传素材库
+- 已知差异：微信编辑器会把段间距重排，发布前人工过一眼
+
+## 2. CSDN
+
+```bash
+node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-csdn --platform wechatsync --targets csdn --no-dry-run
+```
+
+- 结果：✓ 草稿 `articleId=171822899`，正文 1788 字符
+- 失败项：第 4 张 `04-site-map.png` 上传返回 `Unexpected end of JSON input`，其余 3 张成功
+- 处置：在编辑器里手动拖入该图；**不要立刻重试整批**——第二次重试触发平台限流「文章频繁发布，请稍后再试」，且导致 4 张图全失败
+- 限流后的冷却：至少隔 10 分钟再推，且优先换文章或手动补图
+
+## 3. 小红书
+
+```bash
+node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-xhs --platform wechatsync --targets xiaohongshu --no-dry-run
+```
+
+- 结果：✓ 6 图上传成功，标题写入，**正文为空**（页面显示 5/1000）
+- 根因：Wechatsync 扩展 2.0.10 的小红书适配器不写正文，草稿模板里 `articleContent`/`desc` 恒为空字符串（源码 `index.ts-059-rlYD.js`）
+- 处置：把 `demo/dist-real/port-site-xhs/xhs/note.txt` 粘进正文框，核对话题 5 个、图片 6 张，再点发布
+- 脚本会在投递结果的 `manualStep` 字段和 stderr 里提示这一步
+
+## 4. 知乎
+
+```bash
+node skill/scripts/publish.mjs --pkg demo/dist-real/port-site-csdn --platform wechatsync --targets zhihu --no-dry-run
+```
+
+- 结果：✗ 图片 4 张上传成功，创建草稿返回 `403 PermissionDeniedException`「没有对应的权限」
+- 结论：不是登录态问题（`auth zhihu --refresh` 后仍 403），是账号未开通专栏/创作权限
+- 处置：账号侧开通后重跑；否则改手工粘贴 `demo/dist-real/port-site-csdn/zhihu/article.md`
+
+## 5. 失败处置速查
+
+| 现象 | 判断 | 动作 |
+| --- | --- | --- |
+| `403 PermissionDeniedException` | 平台权限/未开通 | 开通后重试，勿反复刷新登录态 |
+| `文章频繁发布` | 平台限流 | 停手，冷却 10 分钟以上，不要连环重试 |
+| 图片上传 `Unexpected end of JSON input` | 扩展单张上传失败 | 手动补图，别重推整批 |
+| 同步成功但正文为空（小红书） | 扩展不写正文 | 粘 `note.txt`，核对字数 |
+| `Chrome Extension 已连接` 但平台未登录 | 浏览器登录态缺失 | 在装扩展的那个浏览器里登录 |
+
+## 6. 未闭环清单
+
+- 知乎专栏权限
+- 小红书正文（人工一步）
+- CSDN 第 4 张图
+- 公众号正式群发前的排版确认
+- 掘金登录后首次投递

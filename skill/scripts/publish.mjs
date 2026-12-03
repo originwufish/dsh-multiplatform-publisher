@@ -59,4 +59,5 @@ log.push(entry);
 fs.writeFileSync(logPath, JSON.stringify(log, null, 2), 'utf8');
 
 console.log(JSON.stringify(entry, null, 2));
+if (entry.manualStep && !entry.dryRun) console.error(`\n[需人工补一步] ${entry.manualStep}`);
 process.exit(result.ok ? 0 : 1);

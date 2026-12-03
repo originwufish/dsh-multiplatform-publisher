@@ -116,6 +116,8 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform wechat --mode draf
 | 掘金 | ⏸ 未登录 | 物料已生成，登录后可投 |
 | GitHub Pages | ⏸ 未实测 | 生成 md，交给站点 Actions |
 
+真实投递记录、失败处置与未闭环清单见 [demo/RUNBOOK.md](demo/RUNBOOK.md)。
+
 ## 已知限制
 
 - **Wechatsync 的小红书适配器不写正文**。扩展源码（`文章同步助手 2.0.10`）里草稿模板的 `articleContent` / `desc` 恒为空字符串，只写 `articleTitle` 与图片；本文的 `note.txt` 就是给人工粘贴准备的。
@@ -129,10 +131,10 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform wechat --mode draf
 .
 ├── skill/                    # Skill 本体（放进 DSH skills 根目录即可）
 │   ├── SKILL.md              # 三阶段主文件
-│   ├── scripts/              # 6 个入口脚本
+│   ├── scripts/              # 7 个入口脚本（含 selftest / install-skill）
 │   ├── scripts/lib/          # 渲染器
 │   ├── scripts/lib/publish/  # 8 个投递适配器
-│   ├── references/           # 9 篇平台规则与写作范式
+│   ├── references/           # 10 篇平台规则与写作范式
 │   └── assets/tpl/           # README / LICENSE / CI 模板
 └── demo/                     # 一次真实跑通的记录
     ├── articles/             # 三篇源稿
@@ -147,3 +149,6 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform wechat --mode draf
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
+
+
+

@@ -38,5 +38,8 @@ export async function publish({ pkg, dir, platform, dryRun, targets }) {
     targets: list,
     output: out.slice(-800),
     note: dryRun ? 'CLI 已解析，未推送' : '已投递到各平台草稿箱，需回后台核对',
+    manualStep: list.includes('xiaohongshu')
+      ? '小红书正文不由 Wechatsync 写入：投递后需把包内 note.txt 粘进正文框并核对话题/图片数'
+      : null,
   };
 }

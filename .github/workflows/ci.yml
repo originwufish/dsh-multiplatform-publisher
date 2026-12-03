@@ -14,6 +14,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: 端到端自检（不碰账号）
+        run: node skill/scripts/selftest.mjs
+
       - name: 校验三套示例物料
         run: |
           node skill/scripts/check-packages.mjs demo/dist-real/port-site-wechat
