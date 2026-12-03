@@ -1,0 +1,36 @@
+{
+  "name": "port-site-wechat",
+  "article": "02-port-site-wechat.md",
+  "out": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-wechat",
+  "platforms": {
+    "wechat": {
+      "dir": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-wechat\\wechat",
+      "images": 4,
+      "chars": {
+        "zh": 923,
+        "en": 51,
+        "total": 974
+      },
+      "missing": []
+    },
+    "csdn": {
+      "dir": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-wechat\\csdn",
+      "images": 4,
+      "chars": {
+        "zh": 858,
+        "en": 40,
+        "total": 898
+      }
+    },
+    "gpages": {
+      "dir": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-wechat\\gpages",
+      "file": "2026-12-03-24-个领域-60-篇卡片-一个港口知识站.md",
+      "chars": {
+        "zh": 858,
+        "en": 40,
+        "total": 898
+      }
+    }
+  },
+  "missing": []
+}

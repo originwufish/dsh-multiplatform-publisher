@@ -1,0 +1,7 @@
+node_modules/
+.tmp/
+port-knowledge-main/
+.opensource/
+*.log
+publish-log.json
+.skills/

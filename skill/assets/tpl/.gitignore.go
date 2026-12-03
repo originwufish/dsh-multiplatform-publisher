@@ -1,0 +1,14 @@
+bin/
+dist/
+*.exe
+*.test
+*.out
+vendor/
+.env
+.env.*
+!.env.example
+*.pem
+.DS_Store
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,44 @@
+{
+  "name": "port-site-csdn",
+  "article": "03-port-site-csdn.md",
+  "out": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-csdn",
+  "platforms": {
+    "csdn": {
+      "dir": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-csdn\\csdn",
+      "images": 4,
+      "chars": {
+        "zh": 981,
+        "en": 51,
+        "total": 1032
+      }
+    },
+    "juejin": {
+      "dir": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-csdn\\juejin",
+      "images": 4,
+      "chars": {
+        "zh": 981,
+        "en": 51,
+        "total": 1032
+      }
+    },
+    "zhihu": {
+      "dir": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-csdn\\zhihu",
+      "images": 4,
+      "chars": {
+        "zh": 981,
+        "en": 51,
+        "total": 1032
+      }
+    },
+    "gpages": {
+      "dir": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-csdn\\gpages",
+      "file": "2026-12-03-朋友做了个港口知识站-24-个领域-60-篇卡片-想解决-看不懂港口.md",
+      "chars": {
+        "zh": 981,
+        "en": 51,
+        "total": 1032
+      }
+    }
+  },
+  "missing": []
+}

@@ -1,0 +1,15 @@
+{
+  "name": "port-site-xhs",
+  "article": "04-port-site-xhs.md",
+  "out": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-xhs",
+  "platforms": {
+    "xhs": {
+      "dir": "D:\\01-开发服务\\2026-11\\平台推送skill\\demo\\dist-real\\port-site-xhs\\xhs",
+      "chars": 591,
+      "tags": 5,
+      "cards": 6,
+      "truncated": false
+    }
+  },
+  "missing": []
+}

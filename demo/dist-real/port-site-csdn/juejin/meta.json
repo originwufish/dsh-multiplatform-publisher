@@ -1,0 +1,22 @@
+{
+  "platform": "juejin",
+  "title": "朋友做了个港口知识站：24 个领域、60 篇卡片，想解决“看不懂港口”",
+  "digest": "一个开源港口知识站：把碎掉的行业知识分成领域、卡片、场景和练习四层，用 20 个数据来源和 148 个步骤把话说满。",
+  "author": "伍超源",
+  "tags": [
+    "开源项目",
+    "知识管理",
+    "Astro",
+    "港口",
+    "内容工程"
+  ],
+  "cover": "images/site-library.png",
+  "generatedAt": "2026-12-03T16:01:15.774Z",
+  "package": "port-site-csdn",
+  "chars": {
+    "zh": 981,
+    "en": 51,
+    "total": 1032
+  },
+  "images": 4
+}

@@ -1,0 +1,345 @@
+{
+  "root": "D:\\01-开发服务\\2026-11\\平台推送skill\\port-knowledge-main",
+  "scannedAt": "2026-12-03T15:30:44.224Z",
+  "name": "port-knowledge",
+  "description": "",
+  "stack": [
+    "astro@^5.18.2",
+    "scripts: dev, build, preview, check:content, test, check:links, verify, check:visuals, check:experiences, check:cargo, check:infrastructure, check:risks, check:vessels, check:learning, check:berthing, test:browser, check:foundations, check:sources, check:brands-ports, check:sitemap",
+    "astro.config"
+  ],
+  "counts": {
+    "markdown": 6,
+    "docs": 5,
+    "dataFiles": 42,
+    "assets": 70,
+    "code": 95
+  },
+  "readmeClaims": [
+    {
+      "number": 24,
+      "phrase": "24 个知识域、60 篇知识卡，其中 12 篇设备卡、8"
+    },
+    {
+      "number": 27,
+      "phrase": "27 条场景、133 个业务步骤，含 21 条集装箱场景"
+    },
+    {
+      "number": 4,
+      "phrase": "4 个跨部门协作案例：船舶计划、岸桥故障、闸口差异、完"
+    },
+    {
+      "number": 5,
+      "phrase": "5 类闸口任务，分别演示进出闸校验、授权、抬杆反馈、实"
+    },
+    {
+      "number": 12,
+      "phrase": "12 张原创黑白设备结构图、36 个交互观察点、作业位置"
+    },
+    {
+      "number": 48,
+      "phrase": "48 篇非设备文章配交互关系图，区分流程、并行职责、概念"
+    },
+    {
+      "number": 3,
+      "phrase": "3 类虚构单证教学样张、逐栏解释；26 条通用流程的步"
+    },
+    {
+      "number": 3,
+      "phrase": "3 个异常演练与可展开的业务细节"
+    },
+    {
+      "number": 12,
+      "phrase": "12 种集装箱结构线稿、12 个识别概念，可筛选、切换和"
+    },
+    {
+      "number": 22,
+      "phrase": "22 个货类业务档案、157 个业务节点：新能源汽车、储"
+    },
+    {
+      "number": 20,
+      "phrase": "20 张货类原创示意、8 道箱型／货类／船型理解练习；百"
+    },
+    {
+      "number": 14,
+      "phrase": "14 种船型图鉴与原创线稿，覆盖集装箱、散货、多用途、滚"
+    },
+    {
+      "number": 4,
+      "phrase": "4 类港口辅助船艇"
+    },
+    {
+      "number": 7,
+      "phrase": "7 类原料的用途与港口业务，交互比较汽车、铁路、皮带和"
+    },
+    {
+      "number": 12,
+      "phrase": "12 条条件式交付路线"
+    },
+    {
+      "number": 14,
+      "phrase": "14 个节点、五条同步业务线和 4 项异常演练，保留跨节"
+    },
+    {
+      "number": 24,
+      "phrase": "24 个领域，分别呈现基础、流程、交互、异常的已有入口和"
+    },
+    {
+      "number": 3,
+      "phrase": "3 条学习路线与 8 个岗位路线"
+    },
+    {
+      "number": 12,
+      "phrase": "12 类风险详情，覆盖人员作业、货物环境、授权经营；1"
+    },
+    {
+      "number": 3,
+      "phrase": "3 个专题、18 章、72 个知识点，配 3 张原创结"
+    },
+    {
+      "number": 21,
+      "phrase": "21 条来源"
+    },
+    {
+      "number": 6,
+      "phrase": "6 种堆场组织方式比较，以及 12 类带线稿图标的机房"
+    },
+    {
+      "number": 13,
+      "phrase": "13 类系统／参与方，交互协作关系图，集装箱与件杂货对照"
+    },
+    {
+      "number": 24,
+      "phrase": "24 个知识域、知识卡 |"
+    },
+    {
+      "number": 48,
+      "phrase": "48 篇文章的关系图数据 |"
+    },
+    {
+      "number": 12,
+      "phrase": "12 张原创 SVG 教学示意 |"
+    },
+    {
+      "number": 12,
+      "phrase": "12 种箱型、12 个识别概念与 13 条来源 |"
+    },
+    {
+      "number": 7,
+      "phrase": "7 类矿产与干散货、52 个业务节点及逐项来源 |"
+    },
+    {
+      "number": 14,
+      "phrase": "14 种船型、4 类辅助船、筛选对比、搜索与理解练习 |"
+    },
+    {
+      "number": 7,
+      "phrase": "7 类原料用途、4 种疏港方式与交接理解练习 |"
+    },
+    {
+      "number": 12,
+      "phrase": "12 类风险的识别、预防、响应、恢复与来源 |"
+    }
+  ],
+  "dataFiles": [
+    {
+      "file": "src/data/article-diagrams.js",
+      "items": 49
+    },
+    {
+      "file": "src/data/bay-knowledge.js",
+      "items": 45
+    },
+    {
+      "file": "src/data/berthing-exercises.js",
+      "items": 11
+    },
+    {
+      "file": "src/data/berthing-learning.js",
+      "items": 27
+    },
+    {
+      "file": "src/data/brand-guide.js",
+      "items": 31
+    },
+    {
+      "file": "src/data/brands-and-ports.js",
+      "items": 12
+    },
+    {
+      "file": "src/data/cargo-bulk-profiles.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/cargo-business.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/cargo-drybulk-profiles.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/cargo-grain-profiles.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/cargo-learning.js",
+      "items": 15
+    },
+    {
+      "file": "src/data/cargo-liquid-profiles.js",
+      "items": 66
+    },
+    {
+      "file": "src/data/cargo-ore-profiles.js",
+      "items": 68
+    },
+    {
+      "file": "src/data/cargo-search.js",
+      "items": 2
+    },
+    {
+      "file": "src/data/container-journey.js",
+      "items": 20
+    },
+    {
+      "file": "src/data/container-types.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/document-examples.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/equipment-visuals.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/grain-learning.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/infrastructure.js",
+      "items": 1
+    },
+    {
+      "file": "src/data/it-infrastructure.js",
+      "items": 45
+    },
+    {
+      "file": "src/data/knowledge-coverage.js",
+      "items": 25
+    },
+    {
+      "file": "src/data/knowledge.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/learning-search.js",
+      "items": 5
+    },
+    {
+      "file": "src/data/learning-state.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/liquid-learning.js",
+      "items": 28
+    },
+    {
+      "file": "src/data/mineral-learning.js",
+      "items": 12
+    },
+    {
+      "file": "src/data/port-foundations.js",
+      "items": 11
+    },
+    {
+      "file": "src/data/port-risks.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/port-systems.js",
+      "items": 26
+    },
+    {
+      "file": "src/data/risk-learning.js",
+      "items": 7
+    },
+    {
+      "file": "src/data/scenarios/cruise-port-passenger.js",
+      "items": 8
+    },
+    {
+      "file": "src/data/scenarios/customs-transit.js",
+      "items": 20
+    },
+    {
+      "file": "src/data/scenarios/iron-ore-import.js",
+      "items": 8
+    },
+    {
+      "file": "src/data/scenarios.js",
+      "items": 162
+    },
+    {
+      "file": "src/data/search-catalog.js",
+      "items": 8
+    },
+    {
+      "file": "src/data/search-guides.js",
+      "items": 9
+    },
+    {
+      "file": "src/data/search-index.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/shipment-learning.js",
+      "items": 29
+    },
+    {
+      "file": "src/data/vessel-learning.js",
+      "items": 2
+    },
+    {
+      "file": "src/data/vessel-types.js",
+      "items": 0
+    },
+    {
+      "file": "src/data/yard-knowledge.js",
+      "items": 45
+    }
+  ],
+  "docs": [
+    "docs/CONTENT.md",
+    "docs/FOUNDATIONS.md",
+    "docs/GITHUB_PAGES.md",
+    "docs/QUALITY.md",
+    "docs/VALIDATION.md"
+  ],
+  "dataSamples": [
+    "src/data/article-diagrams.js",
+    "src/data/bay-knowledge.js",
+    "src/data/berthing-exercises.js",
+    "src/data/berthing-learning.js",
+    "src/data/brand-guide.js",
+    "src/data/brands-and-ports.js",
+    "src/data/cargo-bulk-profiles.js",
+    "src/data/cargo-business.js",
+    "src/data/cargo-drybulk-profiles.js",
+    "src/data/cargo-grain-profiles.js",
+    "src/data/cargo-learning.js",
+    "src/data/cargo-liquid-profiles.js",
+    "src/data/cargo-ore-profiles.js",
+    "src/data/cargo-search.js",
+    "src/data/container-journey.js",
+    "src/data/container-types.js",
+    "src/data/document-examples.js",
+    "src/data/equipment-visuals.js",
+    "src/data/grain-learning.js",
+    "src/data/infrastructure.js"
+  ],
+  "keepAssets": [],
+  "warnings": []
+}

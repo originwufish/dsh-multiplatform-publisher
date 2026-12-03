@@ -1,0 +1,21 @@
+{
+  "platform": "csdn",
+  "title": "24 个领域，60 篇卡片：一个港口知识站",
+  "digest": "朋友做了个港口知识站：不堆术语，用知识卡、场景和数据来源回答“看不懂港口”的问题。",
+  "author": "伍超源",
+  "tags": [
+    "港口",
+    "知识管理",
+    "开源项目",
+    "内容工程"
+  ],
+  "cover": "images/site-m-library.png",
+  "generatedAt": "2026-12-03T16:01:15.547Z",
+  "package": "port-site-wechat",
+  "chars": {
+    "zh": 858,
+    "en": 40,
+    "total": 898
+  },
+  "images": 4
+}
