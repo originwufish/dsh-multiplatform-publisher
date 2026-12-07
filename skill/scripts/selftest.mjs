@@ -43,8 +43,8 @@ if (hasDemo) {
 const out = path.join(tmp, 'dist');
 check('build-packages', run([
   path.join(scripts, 'build-packages.mjs'),
-  '--article', path.join(demo, 'articles', '03-port-site-csdn.md'),
-  '--project', proj,
+  '--article', path.join(demo, 'articles', '05-cli-anything.md'),
+  '--project', repoRoot,
   '--out', out,
   '--platforms', 'csdn,juejin,zhihu,gpages',
   '--date', '2026-12-04',

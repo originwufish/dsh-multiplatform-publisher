@@ -17,7 +17,7 @@
 ## 特性
 
 - **三阶段、可拆开用**：开源化 / 物料化 / 投递，任一阶段都能单独跑
-- **按平台重写，不是复制**：公众号要短段和竖版图，CSDN 要结论先行，小红书要一句钩子和卡片图
+- **按平台重写，不是复制**：源稿用 `[hook]` / `[features]` 这类角色标记分节，再由 `profiles/<平台>.json` 决定取舍、顺序、小标题和列表样式——公众号不要代码块，知乎必须留边界段，CSDN 和掘金把功能点转成 `- 1.` 编号
 - **发布前硬校验**：标题字数、摘要长度、图片存在性、占位符与素材数一致、承诺性用语、话题数、代码块数量，有 `✗` 直接阻断
 - **开源化只增不覆盖**：README/LICENSE/CONTRIBUTING/CI/issue 模板一次补齐，已存在的文件跳过并记录
 - **敏感信息体检**：`.env`、私钥、硬编码 token、>10MB 大文件列为阻塞项，只报告不改代码
@@ -84,7 +84,25 @@ node skill/scripts/opensourceize.mjs --project ../your-project --license MIT --o
 
 **阶段二 · 物料化**
 
-源稿是一篇 Markdown，frontmatter 至少给 `title` / `digest` / `tags`；公众号再加 `cover`，小红书加 `coverTitle` / `coverSub` / `stats` / `cta`。
+源稿是一篇带「角色标记」的 Markdown——用 `## [hook]` / `## [define]` / `## [features]` / `## [hardest]` / `## [status]` / `## [boundary]` / `## [takeaway]` 分节，构建时由 `profiles/<平台>.json` 决定每段进不进、放哪、叫什么标题、列表用什么样式。
+
+```bash
+node skill/scripts/build-packages.mjs \
+  --article demo/articles/05-cli-anything.md --project <项目> \
+  --out dist --platforms wechat,csdn,juejin,zhihu,xhs,gpages
+node skill/scripts/check-packages.mjs dist/<包名>
+```
+
+同一份源稿，四个平台的小节结构完全不同：
+
+| 平台 | 小节序列 |
+| --- | --- |
+| 掘金 | 一句话说清楚 / 为什么是现在 / 核心能力亮点 / 最难的一处 / 怎么让它不变质 / 现在到什么程度 / 写在最后 |
+| CSDN | 一句话说清楚 / 为什么值得关注 / 核心技术亮点 / 最难的实现环节 / 项目现状 / 适合谁用 |
+| 知乎 | 先说结论 / 为什么会有人做这个 / 它具体做了哪几件事 / 最难的地方在哪 / 怎么让它不变质 / 现在是什么水平 / 这套思路不适合什么场景 / 如果要试我的建议 |
+| 公众号 | 先定一个判断 / 他做了什么 / 最难的一处 / 怎么防止退化 / 现在到什么程度 / 三条可抄的经验 |
+
+frontmatter 按平台派生标题和摘要用 `title_<平台>` / `digest_<平台>`；公众号再加 `cover`，小红书加 `coverTitle` / `coverSub` / `stats` / `cta`。机制详见 `skill/references/platform-profiles.md`。
 
 产物：
 
@@ -149,11 +167,13 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform wechat --mode draf
 │   ├── scripts/              # 7 个入口脚本（含 selftest / install-skill）
 │   ├── scripts/lib/          # 渲染器
 │   ├── scripts/lib/publish/  # 8 个投递适配器
-│   ├── references/           # 10 篇平台规则与写作范式
+│   ├── profiles/             # 5 份机器可读改写规则（每条带样本出处）
+│   ├── references/           # 11 篇平台规则与写作范式
 │   └── assets/tpl/           # README / LICENSE / CI 模板
 └── demo/                     # 一次真实跑通的记录
-    ├── articles/             # 三篇源稿
+    ├── articles/             # 五篇源稿（含 CLI-Anything 角色标记样例）
     ├── dist-real/            # 公众号 / CSDN·掘金·知乎 / 小红书 三套成品
+    ├── dist-full/            # CLI-Anything 六平台成品（新管线产出）
     └── README.md             # 各阶段实测日志与踩坑
 ```
 

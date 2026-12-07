@@ -1,0 +1,42 @@
+{
+  "id": "zhihu",
+  "label": "知乎",
+  "rev": "2026-12-04",
+  "genre": "问答论证型",
+  "positioning": "读者是带着问题进来的，标题要像一个能回答的问题；赞同来自「说得对」，所以必须前 3 句给判断，然后用分点论证撑住，最后主动交代边界——边界比自夸更容易拿赞。",
+  "evidence": [
+    {
+      "signal": "「开头 3 句话决定生死」，首段直接给结论；正文「观点 1 + 案例/数据」分点，每点 300 字以内；结尾总结升华 + 引导互动；总长 1000–2000 字",
+      "url": "https://a.jzl.com/exp/146",
+      "title": "知乎回答怎么写？3 个技巧让回答脱颖而出"
+    },
+    {
+      "signal": "知乎结构 = 开头 2-3 句抛核心观点 + 分点（每点一个小标题，逻辑清晰）+ 结尾总结并引导",
+      "url": "https://a.jzl.com/exp/146",
+      "title": "同上，结构章节"
+    }
+  ],
+  "title": {
+    "max": 40,
+    "template": "如何评价 {name}？",
+    "alternates": ["{name} 这样的思路可行吗？", "做一个 {name} 需要解决哪些问题？"],
+    "rules": ["标题必须是一个可回答的问题", "不在标题里下结论"]
+  },
+  "digest": { "min": 60, "max": 90, "rule": "写判断，不写目录" },
+  "sections": [
+    { "role": "define", "heading": "先说结论", "mode": "verdict" },
+    { "role": "experience", "heading": "我自己用下来的感受", "mode": "keep" },
+    { "role": "why", "heading": "为什么会有人做这个", "mode": "keep" },
+    { "role": "features", "heading": "它具体做了哪几件事", "mode": "bullets" },
+    { "role": "hardest", "heading": "最难的地方在哪", "mode": "keep" },
+    { "role": "guard", "heading": "怎么让它不变质", "mode": "keep" },
+    { "role": "status", "heading": "现在是什么水平", "mode": "stats" },
+    { "role": "boundary", "heading": "这套思路不适合什么场景", "mode": "boundary" },
+    { "role": "takeaway", "heading": "如果要试，我的建议", "mode": "advice" }
+  ],
+  "dropRoles": ["hook", "closing"],
+  "listStyle": "bullets",
+  "codeMax": 2,
+  "forbid": ["赋能", "闭环", "抓手", "我认为非常成功"],
+  "note": "知乎不放二维码引流，易被折叠；每 300 字要给一个小结论。"
+}

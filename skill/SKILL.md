@@ -29,13 +29,71 @@ node scripts/opensourceize.mjs --project <项目> --license MIT --apply  # 真�
 
 ```bash
 node scripts/build-packages.mjs \
-  --article demo/articles/02-port-site-wechat.md --project <项目> \
-  --out dist --platforms wechat,csdn,juejin,zhihu,xhs,gpages --date 2026-12-03
+  --article demo/articles/05-cli-anything.md --project <项目> \
+  --out dist --platforms wechat,csdn,juejin,zhihu,xhs,gpages --date 2026-12-04 \
+  --bundle          # 可选：额外产出五平台合订稿，图片内嵌，可直接发给别人看
 
 node scripts/check-packages.mjs dist/<包名>   # 必须 0 失败才允许进入阶段三
 ```
 
-源稿是一篇 Markdown，frontmatter 至少给 `title` / `digest` / `tags`；公众号再加 `cover`，小红书加 `coverTitle` / `coverSub` / `stats` / `cta`。
+`--bundle` 会把五个平台拼成一份 `<包名>-五平台成稿.md`：公众号转纯文本、小红书原样保留，所有图片换成 data URI 内嵌（>200KB 先用 ffmpeg 压到 `--bundle-max-width`，默认 1200px），这样文件挪到任何目录、发给任何人都不裂图。小图不压，直接内嵌。
+
+**源稿用「角色标记」分节，构建时按平台重组成不同体裁**，不是同一份 Markdown 复制六遍：
+
+```
+## [hook] 一个绕不过去的场景      ← 掘金/小红书留，CSDN 丢
+## [define] 一句话说清楚          ← 所有平台都要，落到各平台首段
+## [experience] 我用了一遍         ← 必填，第一人称实测，配 1 张图
+## [why] 为什么是现在
+## [features] 它具体做了哪几件事   ← 转 - 1. 编号（CSDN/掘金）或 - 项目（知乎）
+## [hardest] 最难的一处
+## [guard] 怎么让它不变质
+## [status] 现在到什么程度
+## [boundary] 不适合什么场景       ← 只有知乎保留
+## [takeaway] 如果要试我的建议
+```
+
+角色可省略，不写标记时按关键词自动识别（起因/判断/做了什么/最难/现状/建议…）；没写 `[define]` 时用 `digest` 兜底合成。
+
+### 必做：一段使用经历 + 一张配图
+
+每篇源稿必须有且只有一段 `[experience]`。读者不缺口号式的项目介绍，缺的是「这东西真被人用过吗」。所以这一段要写成一个可复述的现场，而不是功能罗列：
+
+- **第一人称，讲具体动作**：拿什么场景试的、输入了什么参数、点了哪一步、等了多久、出来什么结果。写「我把十二张 HEIC 拖到格式盘上」，不写「它支持批量转换」。
+- **必须有一个卡壳的地方**。全顺的体验不可信，写清哪里不顺手、哪里有代价（慢、要装引擎、手势要适应）。
+- **数字和参数要有出处**：来自 README、源码或实际运行输出。可以按项目文档推演一次合理的使用过程，但不得编造 API 名、性能数字、版本号；不确定就写「按 README 的说法」。
+- **不要写成评测结论**。这一段只交代「我做了什么、遇到什么」，判断留给 `[why]` 和 `[takeaway]`。
+
+同一段经历会按平台惯例落到不同位置，骨架由 `profiles/<平台>.json` 决定：
+
+| 平台 | 小节标题 | 位置逻辑 |
+|---|---|---|
+| 公众号 | 我拿它做了什么 | 紧跟开头，先给故事再给判断 |
+| CSDN | 实测：我拿它跑了一遍 | 放在「为什么值得关注」之后，当可检索的证据 |
+| 掘金 | 我先自己用了一遍 | 定义之后立刻上场景，撑住「先有由头」 |
+| 知乎 | 我自己用下来的感受 | 作为论证的一环，接在结论之后 |
+| 小红书 | 无小标题 | 接在 hook 后，拆成一句一行做自证 |
+
+**配图**：这一节必须带 1 张图，图放 `demo/articles/images/<包名>/`，正文里用相对路径引用，alt 写清画面内容。
+
+- **优先用项目自己的素材**：仓库 `docs/`、`assets/`、`.github/assets/` 里的截图、示例页渲染结果、演示截帧。这类图天然和项目同一套配色与画法，也不会和正文对不上。
+- 需要现生成时，先翻一遍仓库现有图片，把配色、线条粗细、背景明暗、是否带 Fig 编号这些特征写进提示词，让新图并入同一视觉体系；不要引入与仓库无关的插画风格。
+- 生成图必须在 alt 或上下文里标明是示意，不能伪装成实拍。
+- 小红书走 `--site-shot` 把同一张图做成实拍卡（`siteTag` / `siteTitle` 按素材性质写，如「成片截帧」「我的实拍」），不要另找一张；`object-fit: contain`，工程图要完整显示边框和编号，不许裁切。
+
+frontmatter 至少给 `title` / `digest` / `tags` / `name`；按平台派生标题与摘要用 `title_<平台>` / `digest_<平台>`：
+
+```yaml
+title_wechat: "70 个软件，一行命令"          # 公众号 ≤22 字
+title_csdn:   "2026 年最值得关注的…"        # 带年份 + 判断
+title_juejin: "CLI-Anything：明天的用户不是人，是 Agent"
+title_zhihu:  "如何评价 CLI-Anything？"     # 必须是问句
+title_xhs:    "让 AI 直接指挥 GIMP，这个项目开源了"
+digest_wechat: "…"   # 公众号 ≤80
+digest_csdn: "…"     # CSDN ≤90
+```
+
+平台规则在 `profiles/<平台>.json`，每条都带样本出处——从该平台高互动文章的骨架反推，不是凭空定的。机制与新增平台的方法见 `references/platform-profiles.md`。
 
 产物：
 
@@ -46,7 +104,8 @@ dist/<包名>/
 ├── csdn/{article.md,images/}
 ├── juejin|zhihu/{article.md,images/}
 ├── gpages/<date>-<slug>.md
-└── xhs/{note.txt,cover.html,cards/,screens/}
+├── xhs/{note.txt,cover.html,cards/,screens/}
+└── <包名>-五平台成稿.md          # 仅 --bundle 时生成，图片已内嵌
 ```
 
 各平台体裁与硬指标：`references/platform-*.md`；写作套路：`writing-patterns.md`。
@@ -80,5 +139,14 @@ node scripts/publish.mjs --platform wechat --pkg dist/<包名> --mode draft --dr
 ## 校验规则
 
 `check-packages.mjs` 输出 `✓ / ! / ✗`，有 `✗` 退出码 1。检查标题/摘要长度、图片存在、占位符与素材数一致、本地路径残留、“保证/绝对/100%”类用语、话题数、代码块数量。改稿后必须重跑到 0 失败。
+
+平台体裁层面的额外硬规则（仅对带 `profile` 的新产物生效）：
+
+- 各平台必备小节必须齐全（CSDN：一句话/核心技术亮点/适合谁用；掘金：一句话/核心能力亮点/写在最后；知乎：先说结论/这套思路不适合什么场景）
+- 每个平台都必须有使用经历段：按 profile 里 `experience` 的标题逐平台核对（公众号「我拿它做了什么」、CSDN「实测：我拿它跑了一遍」、掘金「我先自己用了一遍」、知乎「我自己用下来的感受」），缺了就 `✗`
+- 小红书必须有 5 张图卡（封面 + 4 张内容卡）+ 1 张实拍卡；实拍卡由 `--site-shot` 提供
+- 正文不得残留 `[hook]` 这类角色标记
+- 知乎标题必须是问句
+- CSDN / 掘金 / 知乎三份 `article.md` 不得字节级相同（反同构保护）
 
 - 小红书正文不由 Wechatsync 写入（扩展 2.0.10 限制），投递后必须核对正文或人工粘贴 note.txt

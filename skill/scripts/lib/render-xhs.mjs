@@ -4,6 +4,14 @@ const PAL = {
   bg: '#0f1a1c', bg2: '#132326', ink: '#f3f7f5', sub: '#9fb6b2', accent: '#7fd8c8', line: 'rgba(255,255,255,.14)',
 };
 
+// 卡片文案截断：超长时退到最近一个顿号/逗号收「等」，不要在半截词上打省略号
+function clip(t, n) {
+  if (countGraphemes(t) <= n) return t;
+  const head = truncateByGrapheme(t, n).text.replace(/…$/, '');
+  const idx = Math.max(head.lastIndexOf('、'), head.lastIndexOf('，'));
+  return `${idx > 8 ? head.slice(0, idx) : head} 等`;
+}
+
 const SHELL = (title, inner, extra = '') => `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <title>${escapeHtml(title)}</title>
 <style>
@@ -28,7 +36,7 @@ padding:10px 20px;border-radius:999px;margin-bottom:44px;}
 .list li::before{content:"";position:absolute;left:0;top:16px;width:14px;height:14px;border-radius:50%;background:${PAL.accent};}
 .para{font-size:32px;line-height:1.9;color:${PAL.sub};margin-top:34px;}
 .quote{font-size:32px;line-height:1.75;color:${PAL.accent};margin-top:18px;letter-spacing:.5px;}
-img.shot{display:block;width:100%;height:640px;object-fit:cover;object-position:top;border-radius:8px;margin-top:28px;border:1px solid ${PAL.line};}
+img.shot{display:block;width:100%;height:600px;object-fit:contain;background:transparent;border-radius:8px;margin-top:28px;}
 ${extra}
 </style></head><body><div class="card">${inner}</div></body></html>`;
 
@@ -65,7 +73,8 @@ export function renderXhs(ctx) {
   body = body.replace(/\n{3,}/g, '\n\n').trim();
   const limit = 1000;
   const tagLine = tags.map((t) => `#${t}`).join(' ');
-  const room = limit - countGraphemes(tagLine) - 4;
+  // 预留：话题行 + 标题行 + 空行与 CTA，否则正文截完总长仍会溢出
+  const room = limit - countGraphemes(tagLine) - countGraphemes(title) - (cta ? countGraphemes(cta) : 0) - 8;
   let truncated = false;
   if (countGraphemes(body) > room) { body = truncateByGrapheme(body, room).text; truncated = true; }
 
@@ -91,20 +100,39 @@ export function renderXhs(ctx) {
     const titleHtml = escapeHtml(s.title);
     const items = s.items.slice(0, 3);
     const para = s.paras[0] ? plainText(s.paras[0]) : '';
+    // 没有列表时按句切开取整句成条，宁可少一条也不在句子中间截断
+    let clauses = s.paras.length
+      ? s.paras
+          .map((p) => plainText(p))
+          .join('。')
+          .split(/[。！？；]|——/)
+          .map((t) => t.trim())
+          .filter((t) => countGraphemes(t) >= 6)
+      : [];
+    // 整句太长（比如「一句话说清楚」只有一句）时退一档，按逗号切
+    if (clauses.length < 2) {
+      clauses = s.paras
+        .map((p) => plainText(p))
+        .join('，')
+        .split(/[。！？；，]|——/)
+        .map((t) => t.trim())
+        .filter((t) => countGraphemes(t) >= 8);
+    }
+    clauses = clauses.slice(0, 4);
+    const bullets = items.length >= 2 ? items : clauses;
     const inner = `
       <span class="tag">${String(i + 1).padStart(2, '0')} / ${String(secs.length).padStart(2, '0')}</span>
       <div class="title" style="font-size:64px;">${titleHtml}</div>
-      ${items.length >= 2
-        ? `<ul class="list">${items.map((it) => `<li>${escapeHtml(plainText(it))}</li>`).join('')}</ul>`
+      ${bullets.length >= 2
+        ? `<ul class="list">${bullets.map((it) => `<li>${escapeHtml(clip(plainText(it), 72))}</li>`).join('')}</ul>`
         : `<div class="para">${escapeHtml(truncateByGrapheme(para, 110).text)}</div>`}
-      ${items.length >= 2 && para ? `<div class="para" style="font-size:26px;margin-top:auto;">${escapeHtml(truncateByGrapheme(para, 70).text)}</div>` : ''}
       <div class="page">${escapeHtml(data.foot || '')}</div>`;
     files.push({ name: `${cardsDir}/card-${String(i + 1).padStart(2, '0')}.html`, content: SHELL(`${title} ${i + 1}`, inner) });
   });
 
   if (coverImage) {
     const siteInner = `
-      <span class="tag">站点实拍</span>
+      <span class="tag">${escapeHtml(data.siteTag || '站点实拍')}</span>
       <div class="title" style="font-size:60px;">${escapeHtml(data.siteTitle || '打开就是长这样')}</div>
       <img class="shot" src="${escapeHtml(coverImage)}" alt="站点截图">
       <div class="page">${escapeHtml(data.foot || '')}</div>`;

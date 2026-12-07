@@ -1,0 +1,31 @@
+{
+  "id": "wechat",
+  "label": "微信公众号",
+  "rev": "2026-12-04",
+  "genre": "故事判断型短文",
+  "positioning": "订阅关系里被打开，读者在手机上只给 3 秒。目标不是讲全，是让人相信「值得点开原文」。长段会掉读，所以段落压到 2–4 行。",
+  "evidence": [
+    {
+      "signal": "开头两段内说清「这是什么、谁做的、为什么值得看」，不从行业背景写起；小标题用主语句；图后必有一句说明",
+      "url": "https://raw.githubusercontent.com/originwufish/project-multiplatform-publisher/main/skill/references/platform-wechat.md",
+      "title": "项目自带平台规则（公众号）"
+    }
+  ],
+  "title": { "max": 22, "template": "{数字} 个{单位}，{判断}", "rules": ["≤22 字最稳，超 30 列表页截断", "数字 + 判断，不写论文标题"] },
+  "digest": { "min": 40, "max": 80, "rule": "上限 120，建议 ≤80" },
+  "sections": [
+    { "role": "define", "heading": null, "mode": "lead" },
+    { "role": "experience", "heading": "我拿它做了什么", "mode": "keep" },
+    { "role": "why", "heading": "先定一个判断", "mode": "keep" },
+    { "role": "features", "heading": "他做了什么", "mode": "bullets" },
+    { "role": "hardest", "heading": "最难的一处", "mode": "keep" },
+    { "role": "guard", "heading": "怎么防止退化", "mode": "keep" },
+    { "role": "status", "heading": "现在到什么程度", "mode": "stats" },
+    { "role": "takeaway", "heading": "三条可抄的经验", "mode": "advice" }
+  ],
+  "dropRoles": ["hook", "boundary", "closing"],
+  "listStyle": "bullets",
+  "codeMax": 0,
+  "forbid": ["赋能", "闭环", "抓手", "让我们一起期待"],
+  "note": "公众号正文不可放外链，改脚注编号；代码块超 6 行就删。"
+}

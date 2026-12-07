@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { countGraphemes, countText } from './lib/md.mjs';
+import { loadProfile } from './lib/platform-transform.mjs';
 
 const pkgDir = path.resolve(process.argv[2] || '');
 if (!pkgDir || !fs.existsSync(pkgDir)) { console.error(`包目录不存在：${pkgDir}`); process.exit(2); }
@@ -113,7 +114,14 @@ if (exists(xDir)) {
   scanWording('xhs', note);
 }
 
-// ---------- 掘金 / 知乎（与 CSDN 同构，标题 40 字内、代码块 <= 5） ----------
+// ---------- 掘金 / 知乎 / CSDN（按 profile 差异化，结构与句式必须不同构） ----------
+const PROFILE_REQUIRED = {
+  csdn: ['## 一句话说清楚', '## 核心技术亮点', '## 适合谁用'],
+  juejin: ['## 一句话说清楚', '## 核心能力亮点', '## 写在最后'],
+  zhihu: ['## 先说结论', '## 这套思路不适合什么场景'],
+};
+const written = {};
+
 for (const platform of ['juejin', 'zhihu']) {
   const dir = path.join(pkgDir, platform);
   if (!exists(dir)) continue;
@@ -135,7 +143,73 @@ for (const platform of ['juejin', 'zhihu']) {
   if (codeBlocks > 5) rec('warn', platform, '代码量', `${codeBlocks} 个代码块，建议 ≤ 5`);
   const c = countText(md);
   rec('pass', platform, '字数', `${c.zh} 汉字 / ${c.en} 英文词`);
+  written[platform] = md;
   scanWording(platform, md);
+}
+
+// CSDN 单独检查（已在上面处理过格式，这里补结构特征）
+if (exists(path.join(pkgDir, 'csdn'))) {
+  written.csdn = readIf(path.join(pkgDir, 'csdn', 'article.md')) || '';
+}
+
+for (const [platform, required] of Object.entries(PROFILE_REQUIRED)) {
+  const md = written[platform];
+  if (!md) continue;
+  // 只有走新管线（manifest 里有 profile 字段）的包才做体裁校验，避免把历史产物判死
+  const builtWithProfile = manifest?.platforms?.[platform]?.profile;
+  if (!builtWithProfile) {
+    rec('warn', platform, '平台结构', '该包由旧版构建（无 profile），跳过体裁校验；建议重建');
+    continue;
+  }
+  const missing = required.filter((h) => !md.includes(h));
+  if (missing.length) rec('fail', platform, '平台结构', `缺必备小节：${missing.join(' / ')}`);
+  else rec('pass', platform, '平台结构', `${required.length} 个必备小节齐全`);
+  if (/[\[【](hook|define|why|features|hardest|guard|status|boundary|takeaway)[\]】]/.test(md)) {
+    rec('fail', platform, '角色标记', '正文残留 [hook] 类角色标记，必须清除');
+  }
+  const numbering = (md.match(/^- \d+\. /gm) || []).length;
+  if ((platform === 'csdn' || platform === 'juejin') && numbering === 0) {
+    rec('warn', platform, '列表样式', '未见「- 1.」编号列表，这两个平台的高互动文都用编号承载功能点');
+  }
+}
+
+// 使用经历：每个项目必须有第一人称实测段，不能只做项目介绍（仅新管线生效）
+for (const platform of ['csdn', 'juejin', 'zhihu', 'wechat']) {
+  if (!manifest?.platforms?.[platform]?.profile) continue;
+  const prof = loadProfile(platform);
+  const heading = (prof?.sections || []).find((s) => s.role === 'experience')?.heading;
+  if (!heading) continue;
+  const body = platform === 'wechat'
+    ? (readIf(path.join(pkgDir, 'wechat', 'article.html')) || '')
+    : (written[platform] || '');
+  if (!body) continue;
+  if (!body.includes(heading)) {
+    rec('fail', platform, '使用经历', `缺「${heading}」：每篇必须有一段第一人称实测，不能只写项目介绍`);
+  } else rec('pass', platform, '使用经历', `含「${heading}」实测段`);
+}
+
+// 知乎：标题必须是可回答的问题（仅对走新管线的包生效）
+if (written.zhihu && manifest?.platforms?.zhihu?.profile) {
+  const zTitle = (written.zhihu.split('\n')[0] || '').replace(/^#\s*/, '');
+  if (!/[？?]$/.test(zTitle) && !/(如何|为什么|哪些|怎么)/.test(zTitle)) {
+    rec('fail', 'zhihu', '标题体裁', `「${zTitle}」不是问题式标题，知乎读者从问题进来`);
+  } else rec('pass', 'zhihu', '标题体裁', '问题式标题');
+}
+
+// 反退化：三个平台正文必须不同构（历史 bug 是三份 article.md 字节级相同）
+const trio = ['csdn', 'juejin', 'zhihu'].filter((p) => written[p]);
+const allProfiled = trio.length >= 2 && trio.every((p) => manifest?.platforms?.[p]?.profile);
+if (allProfiled) {
+  let identical = 0;
+  for (let i = 0; i < trio.length; i += 1) {
+    for (let j = i + 1; j < trio.length; j += 1) {
+      if (written[trio[i]] === written[trio[j]]) {
+        rec('fail', 'all', '平台差异化', `${trio[i]} 与 ${trio[j]} 正文完全相同，说明没有按平台改写`);
+        identical += 1;
+      }
+    }
+  }
+  if (!identical) rec('pass', 'all', '平台差异化', `${trio.length} 个平台正文互不相同`);
 }
 
 // ---------- 通用 ----------

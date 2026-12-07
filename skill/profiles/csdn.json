@@ -1,0 +1,39 @@
+{
+  "id": "csdn",
+  "label": "CSDN",
+  "rev": "2026-12-04",
+  "genre": "介绍盘点型（单项目版）",
+  "positioning": "读者多是搜索进来的，要一个能立刻判断「值不值得研究」的结论；收藏率比点赞权重更高，所以信息必须可检索、可分块。",
+  "evidence": [
+    {
+      "signal": "标题=年份+数量，正文每个项目固定「一句话 / 为什么值得关注 / 核心技术亮点 / 适合谁用 / 快速上手」五段",
+      "url": "https://blog.csdn.net/qq_45254369/article/details/161019231",
+      "title": "2026 年最值得关注的 5 个 AI 开源项目"
+    },
+    {
+      "signal": "官方开源栏目统一用「一句话价值 + 技术堆栈 + star 数 + 适合人群」的卡片式摘要",
+      "url": "https://www.csdn.net/opensource",
+      "title": "CSDN 开源项目栏目"
+    }
+  ],
+  "title": {
+    "max": 40,
+    "template": "{year} 年最值得关注的{category}：{name}",
+    "rules": ["必须含年份或版本号", "必须含一个数量词或判断词", "不写「基于……的设计与实现」"]
+  },
+  "digest": { "min": 60, "max": 90, "rule": "写「解决了谁的什么问题」，不写「本文将介绍」" },
+  "sections": [
+    { "role": "define", "heading": "一句话说清楚：{name} 是什么", "mode": "lead" },
+    { "role": "why", "heading": "为什么值得关注", "mode": "keep" },
+    { "role": "experience", "heading": "实测：我拿它跑了一遍", "mode": "keep" },
+    { "role": "features", "heading": "核心技术亮点", "mode": "numbered" },
+    { "role": "hardest", "heading": "最难的实现环节", "mode": "keep" },
+    { "role": "status", "heading": "项目现状", "mode": "stats" },
+    { "role": "takeaway", "heading": "适合谁用", "mode": "advice" }
+  ],
+  "dropRoles": ["hook", "boundary"],
+  "listStyle": "numbered-prefix",
+  "codeMax": 3,
+  "forbid": ["赋能", "闭环", "抓手", "本文主要介绍", "众所周知"],
+  "note": "CSDN 吃 Markdown 导入，首行必须是 # 标题，第 3 行必须是 > 摘要，中间留空行。"
+}

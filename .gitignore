@@ -5,3 +5,7 @@ port-knowledge-main/
 *.log
 publish-log.json
 .skills/
+research/
+demo/dist-full/
+demo/dist-new/
+.bundle-cache/

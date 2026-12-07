@@ -1,0 +1,34 @@
+{
+  "id": "xhs",
+  "label": "小红书",
+  "rev": "2026-12-04",
+  "genre": "图文钩子型笔记",
+  "positioning": "刷信息流进来，没有搜索意图，前 3 行决定是否读完。技术项目在这里要把「我怎么没想到」变成一个可看的判断，不是讲实现。一句话一行的节奏。",
+  "evidence": [
+    {
+      "signal": "开头用「10 天从 0 涨到 1000 粉，真的可以」「这不是我瞎编的」这类口语化自证；数字具体到「5 天 100 粉」「点赞破 5000」；短句、一句一行",
+      "url": "https://developer.cloud.tencent.com.cn/article/2640995?policyId=1003",
+      "title": "一句话，QClaw 帮我自动运营小红书"
+    },
+    {
+      "signal": "小红书爆款复刻的三要素：标题结构、配图风格、话题覆盖；正文口语化、留互动钩子",
+      "url": "https://www.woshipm.com/ai/6365110.html",
+      "title": "openclaw 自动化运营小红书场景"
+    }
+  ],
+  "title": { "max": 20, "template": "{钩子}，{结果}", "rules": ["≤20 字，超出直接截断且不可编辑", "必须有反差或数字"] },
+  "digest": { "min": 0, "max": 0, "rule": "小红书无摘要字段" },
+  "sections": [
+    { "role": "hook", "heading": null, "mode": "short" },
+    { "role": "experience", "heading": null, "mode": "short" },
+    { "role": "define", "heading": null, "mode": "short" },
+    { "role": "features", "heading": null, "mode": "shortlist" },
+    { "role": "status", "heading": null, "mode": "short" },
+    { "role": "takeaway", "heading": null, "mode": "short" }
+  ],
+  "dropRoles": ["hardest", "guard", "boundary", "closing"],
+  "listStyle": "dash",
+  "codeMax": 0,
+  "forbid": ["保姆级", "干货满满", "必看", "震惊"],
+  "note": "正文 ≤1000 字含话题；话题 4–6 个，最后一个放品类大词；图 3:4，封面 + 3–5 张内容卡。"
+}

@@ -6,6 +6,8 @@ import { parseFrontmatter, parseBlocks, countText } from './lib/md.mjs';
 import { renderWechat, previewShell } from './lib/render-wechat.mjs';
 import { renderXhs } from './lib/render-xhs.mjs';
 import { renderOther, renderMeta, slug } from './lib/render-other.mjs';
+import { parseSourceArticle, renderPlatform, selectBlocksForProfile, loadProfile } from './lib/platform-transform.mjs';
+import { buildBundle } from './lib/bundle.mjs';
 
 function arg(name, def) {
   const i = process.argv.indexOf(`--${name}`);
@@ -29,8 +31,10 @@ if (!articlePath || !fs.existsSync(articlePath)) {
 }
 
 const raw = fs.readFileSync(articlePath, 'utf8');
-const { data, body } = parseFrontmatter(raw);
-const blocks = parseBlocks(body);
+// 角色化解析：源稿用 [hook] / [features] 这类标记分节，再按平台 profile 重组
+const src = parseSourceArticle(raw);
+const { data } = src;
+const blocks = src.allBlocks;
 const articleDir = path.dirname(articlePath);
 const name = String(data.package || slug(data.title || path.basename(articlePath, '.md')));
 const pkgRoot = path.join(outRoot, name);
@@ -71,9 +75,16 @@ const result = { name: pkgName, article: path.basename(articlePath), out: pkgRoo
 // ---------- 微信 ----------
 if (platforms.includes('wechat')) {
   const dir = path.join(pkgRoot, 'wechat');
+  const wProfile = loadProfile('wechat');
+  const wBlocks = wProfile ? selectBlocksForProfile({ platform: 'wechat', profile: wProfile, src }) : blocks;
+  const wdata = {
+    ...data,
+    title: data.title_wechat || data.title,
+    digest: data.digest_wechat || data.digest,
+  };
   const imageMap = {};
-  for (const [src, it] of used) imageMap[src] = { placeholder: `__IMG_${String(it.ordinal).padStart(2, '0')}__`, src: it.base };
-  const { html, footnotes } = renderWechat({ data, blocks, imageMap, linkMode });
+  for (const [imgSrc, it] of used) imageMap[imgSrc] = { placeholder: `__IMG_${String(it.ordinal).padStart(2, '0')}__`, src: it.base };
+  const { html, footnotes } = renderWechat({ data: wdata, blocks: wBlocks, imageMap, linkMode });
   const cover = data.cover ? resolveAsset(data.cover) : null;
   const coverRel = cover ? `cover/${path.basename(cover)}` : '';
   if (cover) copy(cover, path.join(dir, coverRel));
@@ -82,22 +93,22 @@ if (platforms.includes('wechat')) {
   const previewCover = fs.existsSync(path.join(dir, 'cover-design.png')) ? 'cover-design.png' : coverRel;
   const previewHtml = html.replace(/__IMG_(\d{2})__/g, (m, n) => (ordinalMap.has(n) ? `<img src="upload/${n}-${ordinalMap.get(n)}" alt="">` : m));
   const preview = previewShell({
-    title: data.title || '', digest: data.digest || '', cover: previewCover, html: previewHtml,
+    title: wdata.title || '', digest: wdata.digest || '', cover: previewCover, html: previewHtml,
   });
   write(path.join(dir, 'preview.html'), preview);
-  write(path.join(dir, 'article.html'), `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>${data.title || ''}</title></head><body><section id="js_content" style="max-width:677px;margin:0 auto;padding:16px 0;">\n${html}\n</section></body></html>`);
+  write(path.join(dir, 'article.html'), `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>${wdata.title || ''}</title></head><body><section id="js_content" style="max-width:677px;margin:0 auto;padding:16px 0;">\n${html}\n</section></body></html>`);
   // 素材清单：正文图 + 封面，都给公众号后台上传用
   const uploadDir = path.join(dir, 'upload');
   for (const [, it] of used) copy(it.file, path.join(uploadDir, `${String(it.ordinal).padStart(2, '0')}-${it.base}`));
   if (cover) copy(cover, path.join(uploadDir, `cover${ext(cover)}`));
   const stats = countText(raw);
   write(path.join(dir, 'meta.json'), renderMeta({
-    platform: 'wechat', data, extra: {
+    platform: 'wechat', data: wdata, extra: {
       package: pkgName, chars: stats, images: [...used.values()].map((v) => v.base),
       missingImages: missing, footnotes: footnotes.length, cover: coverRel,
     },
   }));
-  result.platforms.wechat = { dir, images: used.size, chars: stats, missing };
+  result.platforms.wechat = { dir, images: used.size, chars: stats, missing, profile: wProfile ? wProfile.id : undefined, genre: wProfile?.genre };
 }
 
 // ---------- CSDN / 其他技术平台 ----------
@@ -106,20 +117,30 @@ if (platforms.includes('csdn') || platforms.includes('juejin') || platforms.incl
   for (const platform of ['csdn', 'juejin', 'zhihu'].filter((p) => platforms.includes(p))) {
     const dir = path.join(pkgRoot, platform);
     const imgDir = path.join(dir, 'images');
-    const rebuilt = [];
-    for (const b of blocks) {
-      if (b.type === 'image') {
-        const it = used.get(b.src);
-        if (!it) { rebuilt.push({ ...b, alt: b.alt || '' }); continue; }
-        const target = `${String(it.ordinal).padStart(2, '0')}-${it.base}`;
-        copy(it.file, path.join(imgDir, target));
-        rebuilt.push({ ...b, src: `images/${target}` });
-      } else rebuilt.push(b);
-    }
-    const { fileName, content, stats } = renderOther({ platform, data: { ...data, date }, blocks: rebuilt });
-    write(path.join(dir, fileName), content);
-    write(path.join(dir, 'meta.json'), renderMeta({ platform, data: { ...data, date }, extra: { package: pkgName, chars: stats, images: used.size } }));
-    result.platforms[platform] = { dir, images: used.size, chars: stats };
+    const rebuild = (bs) => bs.map((b) => {
+      if (b.type !== 'image') return b;
+      const it = used.get(b.src);
+      if (!it) return { ...b, alt: b.alt || '' };
+      const target = `${String(it.ordinal).padStart(2, '0')}-${it.base}`;
+      copy(it.file, path.join(imgDir, target));
+      return { ...b, src: `images/${target}` };
+    });
+    const profile = loadProfile(platform);
+    if (!profile) { console.error(`[warn] 缺 profile：${platform}.json，跳过`); continue; }
+    const platformSrc = {
+      ...src,
+      data: { ...data, date },
+      roleMap: Object.fromEntries(Object.entries(src.roleMap).map(([k, v]) => [k, { ...v, blocks: rebuild(v.blocks) }])),
+    };
+    const out = renderPlatform({ platform, profile, src: platformSrc, date });
+    write(path.join(dir, out.fileName), out.content);
+    write(path.join(dir, 'meta.json'), renderMeta({
+      platform,
+      data: { ...data, date, title: out.title, digest: out.digest },
+      extra: { package: pkgName, chars: out.stats, images: used.size, profile: out.profile, warnings: out.warnings },
+    }));
+    result.platforms[platform] = { dir, images: used.size, chars: out.stats, profile: out.profile.id, genre: out.profile.genre };
+    if (out.warnings.length) console.error(`[warn] ${platform}: ${out.warnings.join('; ')}`);
   }
   if (platforms.includes('gpages')) {
     const dir = path.join(pkgRoot, 'gpages');
@@ -134,11 +155,14 @@ if (platforms.includes('csdn') || platforms.includes('juejin') || platforms.incl
 // ---------- 小红书 ----------
 if (platforms.includes('xhs')) {
   const dir = path.join(pkgRoot, 'xhs');
+  const xProfile = loadProfile('xhs');
+  const xhsBlocks = xProfile ? selectBlocksForProfile({ platform: 'xhs', profile: xProfile, src, keepHeadings: true }) : blocks;
+  const xdata = { ...data, title: data.title_xhs || data.title, digest: data.digest_xhs || data.digest };
   const noteBody = xhsBodyPath && fs.existsSync(path.resolve(String(xhsBodyPath))) ? fs.readFileSync(path.resolve(String(xhsBodyPath)), 'utf8') : '';
   const shot = siteShot ? resolveAsset(String(siteShot)) : null;
   if (shot) copy(shot, path.join(dir, 'cards', 'assets', path.basename(shot)));
   const { title, body: noteBodyFinal, tags, cta, note, noteMd, files, chars, truncated, limit } = renderXhs({
-    data, blocks, noteBody,
+    data: xdata, blocks: xhsBlocks, noteBody,
     coverImage: shot ? `assets/${path.basename(shot)}` : '',
   });
   write(path.join(dir, 'note.txt'), note + '\n');
@@ -168,5 +192,20 @@ if (platforms.includes('xhs')) {
 }
 
 write(path.join(pkgRoot, 'manifest.json'), JSON.stringify(result, null, 2) + '\n');
-console.log(JSON.stringify({ ok: true, package: pkgName, out: pkgRoot, platforms: Object.keys(result.platforms), missingImages: missing }, null, 2));
+
+// 合订稿（可选）：五平台拼成一份可读 Markdown，图片内嵌，避免跨目录预览时路径失效
+let bundleInfo = null;
+if (arg('bundle', false)) {
+  bundleInfo = buildBundle({
+    pkgRoot,
+    name: data.name || pkgName,
+    platforms: Object.keys(result.platforms),
+    maxWidth: Number(arg('bundle-max-width', 1200)),
+  });
+  if (bundleInfo.bytes > 8 * 1024 * 1024) {
+    console.error(`[warn] 合订稿 ${(bundleInfo.bytes / 1048576).toFixed(1)}MB，图片较多；可调小 --bundle-max-width`);
+  }
+}
+
+console.log(JSON.stringify({ ok: true, package: pkgName, out: pkgRoot, platforms: Object.keys(result.platforms), missingImages: missing, bundle: bundleInfo }, null, 2));
 if (missing.length) console.error(`[warn] 有 ${missing.length} 张图片未找到：${missing.join(', ')}`);

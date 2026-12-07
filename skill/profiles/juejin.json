@@ -1,0 +1,41 @@
+{
+  "id": "juejin",
+  "label": "稀土掘金",
+  "rev": "2026-12-04",
+  "genre": "场景切入型长文",
+  "positioning": "读者愿意看长文，但要求「先有由头，再有结论」；点赞来自认同感，所以开头必须是一个具体到能想象的场景，结尾必须给一句可复述的判断。",
+  "evidence": [
+    {
+      "signal": "开头「前几天在 X 上刷到一条有趣的消息」，先抛外部事件再引出项目；中段用「## 一句话说清楚：X 是什么？」「## 核心功能亮点」固定小标题；功能用「- 1.」编号并绑数字；结尾固定「## 写在最后」+ 判断句",
+      "url": "https://juejin.cn/post/7639946632474738697",
+      "title": "Anthropic：HTML 才是给读者看的，HTML-Anything"
+    },
+    {
+      "signal": "同类骨架：开源平替 → ## 同一套心智模型 → ## N 套内置能力 → ## 写在最后 → ## 关注",
+      "url": "https://juejin.cn/post/7633988297136652303",
+      "title": "Claude Design 开源平替，复刻 71 套品牌设计"
+    }
+  ],
+  "title": {
+    "max": 40,
+    "template": "{name}：{judgement}",
+    "rules": ["主标题后接冒号加一句判断", "判断句要能被单独转发", "不写「XX 教程」「XX 详解」"]
+  },
+  "digest": { "min": 60, "max": 90, "rule": "一句话说清「谁做出的什么，解决了什么问题」" },
+  "sections": [
+    { "role": "hook", "heading": null, "mode": "keep" },
+    { "role": "define", "heading": "一句话说清楚：{name} 是什么？", "mode": "lead" },
+    { "role": "experience", "heading": "我先自己用了一遍", "mode": "keep" },
+    { "role": "why", "heading": "为什么是现在", "mode": "keep" },
+    { "role": "features", "heading": "核心能力亮点", "mode": "numbered" },
+    { "role": "hardest", "heading": "最难的一处：{hardestTitle}", "mode": "keep" },
+    { "role": "guard", "heading": "怎么让它不变质", "mode": "keep" },
+    { "role": "status", "heading": "现在到什么程度", "mode": "stats" },
+    { "role": "closing", "heading": "写在最后", "mode": "closing" }
+  ],
+  "dropRoles": ["boundary"],
+  "listStyle": "numbered-prefix",
+  "codeMax": 5,
+  "forbid": ["赋能", "闭环", "抓手", "保姆级", "干货满满"],
+  "note": "掘金要有分类（前端/后端/开源/人工智能）和 2-4 个标签，第一个标签放领域大词。"
+}
