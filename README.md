@@ -28,7 +28,7 @@
 
 ## 看看成品
 
-拿两个当天 GitHub 趋势榜上的真实项目跑了一遍。下面展示的是公众号物料 `wechat/preview.html` 的整页截图（430px 手机宽度，原样渲染），不是示意图。
+拿两个当天 GitHub 趋势榜上的真实项目跑了一遍。每个案例的结尾都放了公众号成品的整页渲染缩略图，点开可看完整长图；小红书那套物料在 `demo/dist-full/<包名>/xhs/screens/` 里，01→06 顺序上传。
 
 **案例一：Anatomy**（`wheresryan22/anatomy`，30.6K star，MIT）——同一篇源稿，出来五个不同的标题：
 
@@ -56,6 +56,10 @@ CSDN │ ## 一句话说清楚：Anatomy 是什么
 
 每篇都带一段第一人称实测（`[experience]`）：拿「水波干涉」这个概念试，它没有画波形示意图，而是造了一台实验室涟漪水槽，二十来分钟，慢在真的在建模。配图直接用项目仓库里那张 Fig 3 工程图，风格与项目一致。
 
+<a href="docs/showcase/case1-anatomy-wechat.jpg"><img src="docs/showcase/case1-anatomy-thumb.jpg" width="360" alt="Anatomy 公众号成品整页"></a>
+
+*Anatomy 的公众号成品：`wechat/preview.html` 整页渲染（430px 手机宽度，未裁切、未修图）。浅绿摘要框、深绿竖线小标题、正文插图与图注都是 HTML 真实效果，粘进编辑器就是这样。点图看[完整长图](docs/showcase/case1-anatomy-wechat.jpg)。*
+
 **案例二：CLI-Anything**（`HKUDS/CLI-Anything`，70.5K star，Apache-2.0）——同一篇源稿，五个平台在标题、字数、骨架上都各不相同：
 
 | 平台 | 标题 | 正文 |
@@ -76,24 +80,9 @@ CSDN │ ## 一句话说清楚：CLI-Anything 是什么
 
 实测段写的是用仓库自带演示片跑中英双语字幕：第一版字号压到画面边缘，把字号和底部边距调小之后才正常——卡壳的地方也照写，不写成软文。
 
-### 公众号成品长什么样
+<a href="docs/showcase/case2-cli-wechat.jpg"><img src="docs/showcase/case2-cli-thumb.jpg" width="360" alt="CLI-Anything 公众号成品整页"></a>
 
-下面两张是 `wechat/preview.html` 的整页截图（430px 手机宽度，未裁切、未修图），左边 Anatomy，右边 CLI-Anything。整页太长，这里只放首屏缩略图，点图看完整版：
-
-<table>
-<tr>
-<td align="center"><a href="docs/showcase/wechat-anatomy.jpg"><img src="docs/showcase/thumb-anatomy.jpg" width="330"></a></td>
-<td align="center"><a href="docs/showcase/wechat-cli-anything.jpg"><img src="docs/showcase/thumb-cli-anything.jpg" width="330"></a></td>
-</tr>
-<tr><td align="center">Anatomy · 1918 字 · 点图看整页</td><td align="center">CLI-Anything · 1551 字 · 点图看整页</td></tr>
-</table>
-
-标题、浅绿摘要框、深绿竖线小标题、正文插图、图注，都是 HTML 里真实渲染的结果——粘进公众号编辑器就是这个样子。小红书那套（封面卡 / 内容卡 / 实拍卡）是另一种物料，在 `demo/dist-full/<包名>/xhs/screens/` 里，01→06 顺序上传。
-
-完整长图直接点：
-
-- [Anatomy · 公众号整页长图](docs/showcase/wechat-anatomy.jpg)
-- [CLI-Anything · 公众号整页长图](docs/showcase/wechat-cli-anything.jpg)
+*CLI-Anything 的公众号成品：整页 1551 字、3 张图，从「70 个软件，一行命令」讲到三条可抄的经验。点图看[完整长图](docs/showcase/case2-cli-wechat.jpg)。*
 
 五个平台拼成一份可读稿也支持：加 `--bundle` 会额外产出 `<包名>-五平台成稿.md`，图片 data URI 内嵌，发给谁都能直接看，不会裂图。
 
