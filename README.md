@@ -28,7 +28,7 @@
 
 ## 看看成品
 
-拿两个当天 GitHub 趋势榜上的真实项目跑了一遍。下面所有图都是 `demo/dist-full/<包名>/` 里直接产出的文件——小红书是 `xhs/screens/01-06.png` 的渲染结果，公众号是 `wechat/preview.html` 在 430px 宽度下的截图，没有二次修图。
+拿两个当天 GitHub 趋势榜上的真实项目跑了一遍。下面的图是 `demo/dist-full/<包名>/xhs/screens/` 里直接产出的渲染结果，没有二次修图；公众号排版不截图，直接开 `wechat/preview.html` 看。
 
 **案例一：Anatomy**（`wheresryan22/anatomy`，30.6K star，MIT）——同一篇源稿，出来五个不同的标题：
 
@@ -58,12 +58,19 @@ CSDN │ ## 一句话说清楚：Anatomy 是什么
 <td><img src="docs/showcase/anatomy-xhs-cover.jpg" width="210"></td>
 <td><img src="docs/showcase/anatomy-xhs-content.jpg" width="210"></td>
 <td><img src="docs/showcase/anatomy-xhs-card.jpg" width="210"></td>
-<td><img src="docs/showcase/anatomy-wechat-preview.jpg" width="210"></td>
 </tr>
-<tr><td align="center">01 封面卡</td><td align="center">03 内容卡</td><td align="center">06 实拍卡</td><td align="center">公众号 430px 预览</td></tr>
+<tr><td align="center">01 封面卡</td><td align="center">03 内容卡</td><td align="center">06 实拍卡</td></tr>
 </table>
 
-左边三张是小红书包里的 `screens/`，右边那张是公众号包里的 `preview.html`——同一个项目的两套物料，配色、字号、排版各按平台来。实拍卡用的是项目仓库里那张 Fig 3 工程图，`contain` 呈现，编号、边框、底部读数都完整。
+公众号那套不截图，直接开浏览器看：构建完跑一句
+
+```bash
+node skill/scripts/build-nav.mjs demo/dist-full     # 生成 demo/dist-full/预览导航.html
+```
+
+打开这个导航页，四个项目 × 五个平台一键跳转；`wechat/preview.html` 是 430px 手机预览，`wechat/article.html` 是全选复制粘进编辑器的版本。
+
+左边三张是小红书包 `xhs/screens/` 里的 01 / 03 / 06，实拍卡用的正是项目仓库那张 Fig 3 工程图，`contain` 呈现，编号、边框、底部读数都完整。
 
 **案例二：CLI-Anything**（`HKUDS/CLI-Anything`，70.5K star，Apache-2.0）——公众号 1551 字、掘金 1087 字、知乎 1092 字、CSDN 845 字，不是同一份稿子改个标题，是四种骨架：
 
@@ -228,7 +235,7 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform wechat --mode draf
 .
 ├── skill/                    # Skill 本体（放进 DSH skills 根目录即可）
 │   ├── SKILL.md              # 三阶段主文件
-│   ├── scripts/              # 7 个入口脚本（含 selftest / install-skill）
+│   ├── scripts/              # 8 个入口脚本（含 selftest / install-skill / build-nav）
 │   ├── scripts/lib/          # 渲染器
 │   ├── scripts/lib/publish/  # 8 个投递适配器
 │   ├── profiles/             # 5 份机器可读改写规则（每条带样本出处）
