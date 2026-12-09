@@ -54,7 +54,7 @@ CSDN │ ## 一句话说清楚：Anatomy 是什么
      │ 一张配图，改了三个晚上              ← 副标题
 ```
 
-<a href="docs/showcase/case1-anatomy-wechat.jpg"><img src="docs/showcase/case1-anatomy-thumb.jpg" width="360" alt="Anatomy 公众号成品整页"></a>
+<a href="docs/showcase/case1-anatomy-wechat.jpg"><img src="docs/showcase/case1-anatomy-thumb.jpg" width="430" alt="Anatomy 公众号成品整页"></a>
 
 *Anatomy 的公众号成品：`wechat/preview.html` 整页渲染（430px 手机宽度，未裁切、未修图）。浅绿摘要框、深绿竖线小标题、正文插图与图注都是 HTML 真实效果，粘进编辑器就是这样。点图看[完整长图](docs/showcase/case1-anatomy-wechat.jpg)。*
 
@@ -81,7 +81,7 @@ CSDN │ ## 一句话说清楚：CLI-Anything 是什么
      │ 你让 Agent 把这张图的水印去掉，它会给你三段建议，然后让你自己去点「滤镜 → 修复 → 内容识别填充」。
 ```
 
-<a href="docs/showcase/case2-cli-wechat.jpg"><img src="docs/showcase/case2-cli-thumb.jpg" width="360" alt="CLI-Anything 公众号成品整页"></a>
+<a href="docs/showcase/case2-cli-wechat.jpg"><img src="docs/showcase/case2-cli-thumb.jpg" width="430" alt="CLI-Anything 公众号成品整页"></a>
 
 *CLI-Anything 的公众号成品：整页 1551 字、3 张图，从「70 个软件，一行命令」讲到三条可抄的经验。点图看[完整长图](docs/showcase/case2-cli-wechat.jpg)。*
 
