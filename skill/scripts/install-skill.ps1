@@ -1,7 +1,7 @@
-﻿# 把本仓库的 skill/ 同步到 DSH 安装目录
+# 把本仓库的 skill/ 同步到 DSH 安装目录
 # 用法：pwsh -File skill/scripts/install-skill.ps1 [-Target <dir>] [-DryRun]
 param(
-  [string]$Target = "$env:USERPROFILE\Doubao\skills\project-multiplatform-publisher",
+  [string]$Target = "$env:USERPROFILE\Doubao\skills\dsh-multiplatform-publisher",
   [switch]$DryRun
 )
 

@@ -1,5 +1,5 @@
 ---
-name: project-multiplatform-publisher
+name: dsh-multiplatform-publisher
 description: 把一个本地项目做成可开源发布的仓库，并改写成公众号/小红书/CSDN/掘金/知乎/GitHub Pages 可发布的物料，最后按平台投递草稿。适合“项目做完了想开源 + 想发出去”。负责事实抽取、开源文件补齐、敏感信息体检、平台化改写、排版、发布前校验与推送调度；不代登录、不默认真发布。
 ---
 

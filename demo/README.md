@@ -10,27 +10,27 @@
 
 ```bash
 # 项目事实（数字都从这里取，不抄 README）
-node ../.skills/project-multiplatform-publisher/scripts/scan-project.mjs port-knowledge-main project-report.json
+node ../.skills/dsh-multiplatform-publisher/scripts/scan-project.mjs port-knowledge-main project-report.json
 
 # 三套物料
-node ../.skills/project-multiplatform-publisher/scripts/build-packages.mjs \
+node ../.skills/dsh-multiplatform-publisher/scripts/build-packages.mjs \
   --article articles/02-port-site-wechat.md --project port-knowledge-main \
   --out dist-real --platforms wechat,csdn,gpages --date 2026-12-03
 
-node ../.skills/project-multiplatform-publisher/scripts/build-packages.mjs \
+node ../.skills/dsh-multiplatform-publisher/scripts/build-packages.mjs \
   --article articles/03-port-site-csdn.md --project port-knowledge-main \
   --out dist-real --platforms csdn --date 2026-12-03
 
-node ../.skills/project-multiplatform-publisher/scripts/build-packages.mjs \
+node ../.skills/dsh-multiplatform-publisher/scripts/build-packages.mjs \
   --article articles/04-port-site-xhs.md --project port-knowledge-main \
   --out dist-real --platforms xhs \
   --xhs-body articles/04-port-site-xhs.txt \
   --site-shot articles/images/site-m-library.png --date 2026-12-03
 
 # 校验
-node ../.skills/project-multiplatform-publisher/scripts/check-packages.mjs dist-real/port-site-wechat
-node ../.skills/project-multiplatform-publisher/scripts/check-packages.mjs dist-real/port-site-csdn
-node ../.skills/project-multiplatform-publisher/scripts/check-packages.mjs dist-real/port-site-xhs
+node ../.skills/dsh-multiplatform-publisher/scripts/check-packages.mjs dist-real/port-site-wechat
+node ../.skills/dsh-multiplatform-publisher/scripts/check-packages.mjs dist-real/port-site-csdn
+node ../.skills/dsh-multiplatform-publisher/scripts/check-packages.mjs dist-real/port-site-xhs
 ```
 
 ## 产出
@@ -66,9 +66,9 @@ chrome --headless=new --hide-scrollbars --virtual-time-budget=8000 \
 ## 开源化（阶段一）
 
 ```bash
-node ../.skills/project-multiplatform-publisher/scripts/opensourceize.mjs \
+node ../.skills/dsh-multiplatform-publisher/scripts/opensourceize.mjs \
   --project port-knowledge-main --license MIT --author 老吴           # dry-run
-node ../.skills/project-multiplatform-publisher/scripts/opensourceize.mjs \
+node ../.skills/dsh-multiplatform-publisher/scripts/opensourceize.mjs \
   --project port-knowledge-main --license MIT --author 老吴 --apply   # 写盘
 ```
 
@@ -79,11 +79,11 @@ node ../.skills/project-multiplatform-publisher/scripts/opensourceize.mjs \
 ## 投递（阶段三）
 
 ```bash
-node ../.skills/project-multiplatform-publisher/scripts/publish.mjs --platform csdn --pkg dist-real/port-site-csdn
-node ../.skills/project-multiplatform-publisher/scripts/publish.mjs --platform juejin --pkg dist-real/port-site-csdn
-node ../.skills/project-multiplatform-publisher/scripts/publish.mjs --platform zhihu --pkg dist-real/port-site-csdn
-node ../.skills/project-multiplatform-publisher/scripts/publish.mjs --platform wechat --pkg dist-real/port-site-wechat
-node ../.skills/project-multiplatform-publisher/scripts/publish.mjs --platform xhs --pkg dist-real/port-site-xhs
+node ../.skills/dsh-multiplatform-publisher/scripts/publish.mjs --platform csdn --pkg dist-real/port-site-csdn
+node ../.skills/dsh-multiplatform-publisher/scripts/publish.mjs --platform juejin --pkg dist-real/port-site-csdn
+node ../.skills/dsh-multiplatform-publisher/scripts/publish.mjs --platform zhihu --pkg dist-real/port-site-csdn
+node ../.skills/dsh-multiplatform-publisher/scripts/publish.mjs --platform wechat --pkg dist-real/port-site-wechat
+node ../.skills/dsh-multiplatform-publisher/scripts/publish.mjs --platform xhs --pkg dist-real/port-site-xhs
 ```
 
 以上五个平台均以 dry-run 跑通，结果追加进各自的 `publish-log.json`。真实写入需 `--no-dry-run` 且配好环境变量；`--mode publish` 还要 `--yes-publish`。

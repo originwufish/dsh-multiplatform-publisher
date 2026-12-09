@@ -1,4 +1,4 @@
-# project-multiplatform-publisher
+# dsh-multiplatform-publisher
 
 把「一个项目」变成「一份能在公众号、CSDN、掘金、知乎、小红书、GitHub Pages 上直接发的稿子」。
 
@@ -110,21 +110,21 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform weixin --targets w
 
 ```bash
 # 推荐：用仓库自带脚本同步，带文件数校验
-pwsh skill/scripts/install-skill.ps1 -Target "$HOME/.dsh/skills/project-multiplatform-publisher"
-pwsh skill/scripts/install-skill.ps1 -Target "$HOME/.dsh/skills/project-multiplatform-publisher" -DryRun   # 只看差异
+pwsh skill/scripts/install-skill.ps1 -Target "$HOME/.dsh/skills/dsh-multiplatform-publisher"
+pwsh skill/scripts/install-skill.ps1 -Target "$HOME/.dsh/skills/dsh-multiplatform-publisher" -DryRun   # 只看差异
 ```
 
 手工复制也可以：
 
 ```bash
-cp -r skill ~/.dsh/skills/project-multiplatform-publisher                    # macOS/Linux
-xcopy skill "%USERPROFILE%\.dsh\skills\project-multiplatform-publisher" /E /I  # Windows
+cp -r skill ~/.dsh/skills/dsh-multiplatform-publisher                    # macOS/Linux
+xcopy skill "%USERPROFILE%\.dsh\skills\dsh-multiplatform-publisher" /E /I  # Windows
 ```
 
 装完先自检（不碰账号、不写仓库文件）：
 
 ```bash
-node "$HOME/.dsh/skills/project-multiplatform-publisher/scripts/selftest.mjs"
+node "$HOME/.dsh/skills/dsh-multiplatform-publisher/scripts/selftest.mjs"
 ```
 
 投递层需要两个外部依赖：
