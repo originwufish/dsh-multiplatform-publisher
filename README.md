@@ -90,13 +90,10 @@ CSDN │ ## 一句话说清楚：CLI-Anything 是什么
 
 标题、浅绿摘要框、深绿竖线小标题、正文插图、图注，都是 HTML 里真实渲染的结果——粘进公众号编辑器就是这个样子。小红书那套（封面卡 / 内容卡 / 实拍卡）是另一种物料，在 `demo/dist-full/<包名>/xhs/screens/` 里，01→06 顺序上传。
 
-想逐篇翻，跑一句生成导航页：
+完整长图直接点：
 
-```bash
-node skill/scripts/build-nav.mjs demo/dist-full     # 生成 demo/dist-full/预览导航.html
-```
-
-导航页里公众号是缩略图，点一下弹窗看整页（Esc 关闭），右侧按钮直接打开各平台文件。
+- [Anatomy · 公众号整页长图](docs/showcase/wechat-anatomy.jpg)
+- [CLI-Anything · 公众号整页长图](docs/showcase/wechat-cli-anything.jpg)
 
 五个平台拼成一份可读稿也支持：加 `--bundle` 会额外产出 `<包名>-五平台成稿.md`，图片 data URI 内嵌，发给谁都能直接看，不会裂图。
 
@@ -241,7 +238,7 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform wechat --mode draf
 .
 ├── skill/                    # Skill 本体（放进 DSH skills 根目录即可）
 │   ├── SKILL.md              # 三阶段主文件
-│   ├── scripts/              # 8 个入口脚本（含 selftest / install-skill / build-nav）
+│   ├── scripts/              # 7 个入口脚本（含 selftest / install-skill）
 │   ├── scripts/lib/          # 渲染器
 │   ├── scripts/lib/publish/  # 8 个投递适配器
 │   ├── profiles/             # 5 份机器可读改写规则（每条带样本出处）
