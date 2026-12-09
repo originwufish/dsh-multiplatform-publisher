@@ -19,9 +19,68 @@
 - **三阶段、可拆开用**：开源化 / 物料化 / 投递，任一阶段都能单独跑
 - **按平台重写，不是复制**：源稿用 `[hook]` / `[features]` 这类角色标记分节，再由 `profiles/<平台>.json` 决定取舍、顺序、小标题和列表样式——公众号不要代码块，知乎必须留边界段，CSDN 和掘金把功能点转成 `- 1.` 编号
 - **发布前硬校验**：标题字数、摘要长度、图片存在性、占位符与素材数一致、承诺性用语、话题数、代码块数量，有 `✗` 直接阻断
+- **每篇必带一段实测**：源稿必须有 `[experience]`「我用了一遍」，第一人称写具体动作、参数和卡壳处，并按平台惯例落到不同位置（公众号紧跟开头、CSDN 当证据、知乎接在结论后、小红书拆成一行一句）；校验器逐平台核这个小节，缺了就失败
+- **配图用项目自己的素材**：优先 `docs/`、`assets/`、`.github/assets/` 里的截图与工程图，保证和项目同一套配色；小红书实拍卡同一张图 `contain` 呈现，工程图编号不被裁掉
+- **可选合订稿**：`--bundle` 额外产出五平台合订 Markdown，图片内嵌，换目录不裂图
 - **开源化只增不覆盖**：README/LICENSE/CONTRIBUTING/CI/issue 模板一次补齐，已存在的文件跳过并记录
 - **敏感信息体检**：`.env`、私钥、硬编码 token、>10MB 大文件列为阻塞项，只报告不改代码
 - **投递不重复造轮子**：中文平台复用 Wechatsync 的登录态与图床，自己只做调度和记账
+
+## 看看成品
+
+拿两个当天 GitHub 趋势榜上的真实项目跑了一遍，源稿都在 `demo/articles/`，成品在 `demo/dist-full/`。
+
+**案例一：Anatomy**（`wheresryan22/anatomy`，30.6K star，MIT）——同一篇源稿，出来五个不同的标题：
+
+| 平台 | 标题 | 体裁 |
+| --- | --- | --- |
+| 公众号 | 一个技能，让文档插图自己长出来 | 故事判断型短文，1918 字 |
+| CSDN | 2026 年最值得关注的 AI 绘图项目：Anatomy | 年份 + 判断，检索友好 |
+| 掘金 | Anatomy：它不画示意图，它造一台真的会动的机器 | 场景切入型长文 |
+| 知乎 | 如何评价 Anatomy 这个把技术概念画成等轴测图的 Claude 技能？ | 问句 + 结论先行 |
+| 小红书 | 我把限流器画成了一台机器 | 口语钩子，一行一句 |
+
+开头也不一样，掘金从痛点起，CSDN 直接定义，知乎先甩结论，小红书先自证：
+
+```text
+掘金 │ 写文档最耗时的从来不是正文，是那张「把原理讲清楚」的图。
+CSDN │ ## 一句话说清楚：Anatomy 是什么
+     │ Anatomy 是一个 Claude 技能……你把一个技术概念丢给它，它先发明一个物理物件。
+知乎 │ 结论先行：它解决的不是「画得好看」，而是「图能不能自己证明自己」。
+小红 │ 我把限流器画成了一台机器            ← 封面标题
+     │ 一张配图，改了三个晚上              ← 副标题
+```
+
+每篇都带一段第一人称实测（`[experience]`）：拿「水波干涉」这个概念试，它没有画波形示意图，而是造了一台实验室涟漪水槽，二十来分钟，慢在真的在建模。配图直接用项目仓库里那张 Fig 3 工程图，风格与项目一致。
+
+<table>
+<tr>
+<td><img src="docs/showcase/anatomy-xhs-cover.jpg" width="260"></td>
+<td><img src="docs/showcase/anatomy-xhs-card.jpg" width="260"></td>
+</tr>
+<tr><td align="center">小红书封面卡</td><td align="center">实拍卡（项目自有素材，contain 不裁切）</td></tr>
+</table>
+
+**案例二：CLI-Anything**（`HKUDS/CLI-Anything`，70.5K star，Apache-2.0）——公众号 1551 字、掘金 1087 字、知乎 1092 字、CSDN 845 字，不是同一份稿子改个标题，是四种骨架：
+
+```text
+公众号 │ 70 个软件，一行命令
+掘金   │ CLI-Anything：明天的软件用户不是人，是 Agent
+知乎   │ 如何评价 CLI-Anything 这个项目？
+小红书 │ 让 AI 直接指挥 GIMP
+```
+
+实测段写的是用仓库自带演示片跑中英双语字幕：第一版字号压到画面边缘，把字号和底部边距调小之后才正常——卡壳的地方也照写，不写成软文。
+
+<table>
+<tr>
+<td><img src="docs/showcase/cli-xhs-cover.jpg" width="260"></td>
+<td><img src="docs/showcase/cli-xhs-card.jpg" width="260"></td>
+</tr>
+<tr><td align="center">小红书封面卡</td><td align="center">实拍卡（成片截帧）</td></tr>
+</table>
+
+五个平台拼成一份可读稿也支持：加 `--bundle` 会额外产出 `<包名>-五平台成稿.md`，图片 data URI 内嵌，发给谁都能直接看，不会裂图。
 
 ## 快速开始
 
@@ -170,8 +229,9 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform wechat --mode draf
 │   ├── profiles/             # 5 份机器可读改写规则（每条带样本出处）
 │   ├── references/           # 11 篇平台规则与写作范式
 │   └── assets/tpl/           # README / LICENSE / CI 模板
+├── docs/showcase/            # README 展示用的成品截图
 └── demo/                     # 一次真实跑通的记录
-    ├── articles/             # 五篇源稿（含 CLI-Anything 角色标记样例）
+    ├── articles/             # 四篇源稿（含角色标记与使用经历）
     ├── dist-real/            # 公众号 / CSDN·掘金·知乎 / 小红书 三套成品
     ├── dist-full/            # CLI-Anything 六平台成品（新管线产出）
     └── README.md             # 各阶段实测日志与踩坑
