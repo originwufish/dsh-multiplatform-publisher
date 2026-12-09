@@ -36,9 +36,12 @@ node scripts/build-packages.mjs \
   --article demo/articles/05-cli-anything.md --project <项目> \
   --out dist --platforms wechat,csdn,juejin,zhihu,xhs,gpages --date 2026-12-04 \
   --bundle          # 可选：额外产出五平台合订稿，图片内嵌，可直接发给别人看
+  --cover-design    # 可选：生成公众号 2.35:1 版式封面（需 Chrome，可用 --cover-chrome 指定）
 
 node scripts/check-packages.mjs dist/<包名>   # 必须 0 失败才允许进入阶段三
 ```
+
+**公众号封面必须单独出**。列表页和朋友圈都按 2.35:1 裁切，正文配图比例五花八门，直接拿正片当封面，主体一定被切。`--cover-design` 用同一张素材做「左图右字」：左边 `object-fit:cover` 铺满 400×383，右边放 kicker（默认取 `package` 名大写 + `DSH SKILL`，可用 frontmatter `coverKicker` / `coverKickTail` 改）、标题（自动折两行）、摘要首句（超过 52 字截断加省略号），配色取自 `coverAccent`（默认深绿 `#2f6b4f`）。输出 `wechat/upload/cover-design.png`，2 倍分辨率 1800×766，`preview.html` 优先引用它。
 
 `--bundle` 会把五个平台拼成一份 `<包名>-五平台成稿.md`：公众号转纯文本、小红书原样保留，所有图片换成 data URI 内嵌（>200KB 先用 ffmpeg 压到 `--bundle-max-width`，默认 1200px），这样文件挪到任何目录、发给任何人都不裂图。小图不压，直接内嵌。
 

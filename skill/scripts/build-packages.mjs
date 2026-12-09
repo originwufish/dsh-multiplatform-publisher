@@ -8,6 +8,7 @@ import { renderXhs } from './lib/render-xhs.mjs';
 import { renderOther, renderMeta, slug } from './lib/render-other.mjs';
 import { parseSourceArticle, renderPlatform, selectBlocksForProfile, loadProfile } from './lib/platform-transform.mjs';
 import { buildBundle } from './lib/bundle.mjs';
+import { makeCover } from './lib/cover.mjs';
 
 function arg(name, def) {
   const i = process.argv.indexOf(`--${name}`);
@@ -24,6 +25,8 @@ const date = String(arg('date', new Date().toISOString().slice(0, 10)));
 const linkMode = String(arg('link-mode', 'footnote'));
 const xhsBodyPath = arg('xhs-body', null);
 const siteShot = arg('site-shot', null);
+const wantCover = Boolean(arg('cover-design', false));
+const coverChrome = arg('cover-chrome', process.env.CHROME_PATH || null);
 
 if (!articlePath || !fs.existsSync(articlePath)) {
   console.error(`源稿不存在：${articlePath}`);
@@ -90,7 +93,23 @@ if (platforms.includes('wechat')) {
   if (cover) copy(cover, path.join(dir, coverRel));
   // 预览里把占位符换成真实素材路径，方便作者核对；article.html 保留占位符等替换
   const ordinalMap = new Map([...used.values()].map((v) => [String(v.ordinal).padStart(2, '0'), v.base]));
-  const previewCover = fs.existsSync(path.join(dir, 'cover-design.png')) ? 'cover-design.png' : coverRel;
+  // 封面：微信列表页按 2.35:1 裁，直接用正片会被切掉主体，--cover-design 用同一张素材排左图右字
+  let coverDesign = null;
+  if (wantCover && cover) {
+    const kicker = String(data.coverKicker || data.package || name).replace(/[-_]/g, ' ').toUpperCase();
+    const r = makeCover({
+      image: cover,
+      title: wdata.title || '',
+      digest: (() => { const s = String(wdata.digest || '').split(/[。！？]/)[0]; return s.length > 52 ? s.slice(0, 52) + '…' : s; })(),
+      kicker: `${kicker} · ${String(data.coverKickTail || 'DSH SKILL')}`,
+      accent: data.coverAccent || undefined,
+      out: path.join(dir, 'upload', 'cover-design.png'),
+      chrome: typeof coverChrome === 'string' ? coverChrome : null,
+    });
+    if (r.ok) coverDesign = r.file;
+    else console.error(`[warn] 封面未生成：${r.error}`);
+  }
+  const previewCover = coverDesign ? 'upload/cover-design.png' : coverRel;
   const previewHtml = html.replace(/__IMG_(\d{2})__/g, (m, n) => (ordinalMap.has(n) ? `<img src="upload/${n}-${ordinalMap.get(n)}" alt="">` : m));
   const preview = previewShell({
     title: wdata.title || '', digest: wdata.digest || '', cover: previewCover, html: previewHtml,
@@ -106,9 +125,10 @@ if (platforms.includes('wechat')) {
     platform: 'wechat', data: wdata, extra: {
       package: pkgName, chars: stats, images: [...used.values()].map((v) => v.base),
       missingImages: missing, footnotes: footnotes.length, cover: coverRel,
+      coverDesign: coverDesign ? 'upload/cover-design.png' : null,
     },
   }));
-  result.platforms.wechat = { dir, images: used.size, chars: stats, missing, profile: wProfile ? wProfile.id : undefined, genre: wProfile?.genre };
+  result.platforms.wechat = { dir, images: used.size, chars: stats, missing, profile: wProfile ? wProfile.id : undefined, genre: wProfile?.genre, coverDesign: Boolean(coverDesign) };
 }
 
 // ---------- CSDN / 其他技术平台 ----------
@@ -209,3 +229,4 @@ if (arg('bundle', false)) {
 
 console.log(JSON.stringify({ ok: true, package: pkgName, out: pkgRoot, platforms: Object.keys(result.platforms), missingImages: missing, bundle: bundleInfo }, null, 2));
 if (missing.length) console.error(`[warn] 有 ${missing.length} 张图片未找到：${missing.join(', ')}`);
+

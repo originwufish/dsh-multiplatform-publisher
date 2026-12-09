@@ -15,6 +15,8 @@
 - `lib/bundle.mjs` + `build-packages.mjs --bundle`：五平台拼成一份 `<包名>-五平台成稿.md`，图片以 data URI 内嵌，>200KB 的图用 ffmpeg 压到 `--bundle-max-width`（默认 1200）后内嵌，避免合订稿换目录后图片裂开
 - 小红书实拍卡支持 frontmatter `siteTag` / `siteTitle` 自定义标签与标题；`img.shot` 改 `object-fit:contain`，工程图不再被裁掉 Fig 编号
 - `skill/references/platform-profiles.md`：profile 写法说明与示例（含 experience 段）
+- `lib/cover.mjs` + `build-packages.mjs --cover-design`：公众号封面按 2.35:1 单独排版（左图 `object-fit:cover` + 右标题/摘要，2 倍输出 1800×766），落到 `wechat/upload/cover-design.png`；`preview.html` 优先引用它
+- 校验器新增封面检查：无封面图告警；有 `cover-design.png` 时核其比例；只有原始封面且比例偏离 2.35:1 时提示加 `--cover-design`（此前 webp 封面会被正则漏掉，不产任何提示）
 
 ### Changed
 

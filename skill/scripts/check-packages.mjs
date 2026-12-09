@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { countGraphemes, countText } from './lib/md.mjs';
 import { loadProfile } from './lib/platform-transform.mjs';
+import { imageSize } from './lib/cover.mjs';
 
 const pkgDir = path.resolve(process.argv[2] || '');
 if (!pkgDir || !fs.existsSync(pkgDir)) { console.error(`包目录不存在：${pkgDir}`); process.exit(2); }
@@ -54,7 +55,21 @@ if (exists(wDir)) {
   if (!exists(path.join(wDir, 'preview.html'))) rec('fail', 'wechat', '预览', '缺 preview.html');
   const uploadDir = path.join(wDir, 'upload');
   const uploadFiles = exists(uploadDir) ? fs.readdirSync(uploadDir) : [];
-  if (!uploadFiles.some((f) => /^cover\.(png|jpg|jpeg)$/i.test(f))) rec('warn', 'wechat', '封面', '缺上传用封面图（900×383 左右）');
+  const hasDesign = uploadFiles.includes('cover-design.png');
+  const coverFile = uploadFiles.find((f) => /^cover\.(png|jpg|jpeg|webp)$/i.test(f));
+  if (hasDesign) rec('pass', 'wechat', '版式封面', 'cover-design.png 已生成，上传时用它');
+  if (!coverFile) rec('warn', 'wechat', '封面', '缺上传用封面图（900×383，2.35:1）');
+  else if (!hasDesign) {
+    const s = imageSize(path.join(uploadDir, coverFile));
+    if (!s) rec('warn', 'wechat', '封面比例', `读不出尺寸：${coverFile}`);
+    else if (Math.abs(s.w / s.h - 2.35) > 0.25) {
+      rec('warn', 'wechat', '封面比例', `${s.w}×${s.h}（${(s.w / s.h).toFixed(2)}:1），微信列表按 2.35:1 裁切，主体会被切；加 --cover-design 生成 900×383 版式封面`);
+    } else rec('pass', 'wechat', '封面比例', `${s.w}×${s.h}，符合 2.35:1`);
+  }
+  if (hasDesign) {
+    const d = imageSize(path.join(uploadDir, 'cover-design.png'));
+    if (d && Math.abs(d.w / d.h - 2.35) > 0.25) rec('warn', 'wechat', '版式封面比例', `${d.w}×${d.h}，不是 2.35:1`);
+  }
   const c = countText(meta.title + ' ' + (meta.digest || '') + ' ' + html.replace(/<[^>]+>/g, ''));
   rec('pass', 'wechat', '字数', `${c.zh} 汉字 / ${c.en} 英文词`);
   scanWording('wechat', html.replace(/<[^>]+>/g, ''));

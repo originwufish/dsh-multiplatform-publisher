@@ -24,6 +24,7 @@
 - **发布前硬校验**：标题字数、摘要长度、图片存在性、占位符与素材数一致、承诺性用语、话题数、代码块数量，有 `✗` 直接阻断
 - **每篇必带一段第一人称**：讲工具/项目时是 `[experience]`「我用了一遍」，写观点/想法时是「我为什么这么想」——具体到场景、动作、数字和卡壳处，并按平台惯例落到不同位置（公众号紧跟开头、CSDN 当证据、知乎接在结论后、小红书拆成一行一句）；校验器逐平台核这个小节，缺了就失败
 - **配图跟着素材走**：优先用素材自带的图（项目 `docs/`、`assets/`、`.github/assets/` 里的截图与工程图，或你手上那张原始图片），保证和内容同一套视觉；小红书实拍卡同一张图 `contain` 呈现，编号与边框不被裁掉
+- **公众号封面单独排版**：列表页按 2.35:1 裁切，直接拿正文里的图当封面会被砍掉主体；`--cover-design` 用同一张素材生成 900×383 左图右字封面（2 倍输出 1800×766），落到 `wechat/upload/cover-design.png`，校验器核比例，不够 2.35:1 会告警
 - **可选合订稿**：`--bundle` 额外产出五平台合订 Markdown，图片内嵌，换目录不裂图
 - **开源化只增不覆盖**：README/LICENSE/CONTRIBUTING/CI/issue 模板一次补齐，已存在的文件跳过并记录
 - **敏感信息体检**：`.env`、私钥、硬编码 token、>10MB 大文件列为阻塞项，只报告不改代码
@@ -100,7 +101,7 @@ node skill/scripts/opensourceize.mjs --project ../your-project --license MIT --a
 # 2. 出包 + 校验
 node skill/scripts/build-packages.mjs \
   --article article.md --project ../your-project \
-  --out dist --platforms wechat,csdn,juejin,zhihu,xhs
+  --out dist --platforms wechat,csdn,juejin,zhihu,xhs --cover-design
 node skill/scripts/check-packages.mjs dist/<包名>
 
 # 3. 投递（默认 dry-run）
@@ -176,7 +177,7 @@ frontmatter 按平台派生标题和摘要用 `title_<平台>` / `digest_<平台
 ```
 dist/<包名>/
 ├── index.md / manifest.json
-├── wechat/{article.html,preview.html,upload/,cover-design.png}
+├── wechat/{article.html,preview.html,upload/(图 + cover.png + cover-design.png)}
 ├── csdn/{article.md,images/}
 ├── juejin|zhihu/{article.md,images/}
 ├── gpages/<date>-<slug>.md
