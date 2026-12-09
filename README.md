@@ -54,8 +54,6 @@ CSDN │ ## 一句话说清楚：Anatomy 是什么
      │ 一张配图，改了三个晚上              ← 副标题
 ```
 
-每篇都带一段第一人称实测（`[experience]`）：拿「水波干涉」这个概念试，它没有画波形示意图，而是造了一台实验室涟漪水槽，二十来分钟，慢在真的在建模。配图直接用项目仓库里那张 Fig 3 工程图，风格与项目一致。
-
 <a href="docs/showcase/case1-anatomy-wechat.jpg"><img src="docs/showcase/case1-anatomy-thumb.jpg" width="360" alt="Anatomy 公众号成品整页"></a>
 
 *Anatomy 的公众号成品：`wechat/preview.html` 整页渲染（430px 手机宽度，未裁切、未修图）。浅绿摘要框、深绿竖线小标题、正文插图与图注都是 HTML 真实效果，粘进编辑器就是这样。点图看[完整长图](docs/showcase/case1-anatomy-wechat.jpg)。*
@@ -71,14 +69,17 @@ CSDN │ ## 一句话说清楚：Anatomy 是什么
 | 小红书 | 让 AI 直接指挥 GIMP | 一条笔记，一行一句 |
 
 ```text
+公众号 │ 70 个软件，一行命令              ← 标题
+      │ 港大的开源项目：一条命令把 GIMP、Blender 等 70 个软件变成 Agent 能直接调用的命令行。  ← 摘要框
+掘金 │ 软件为人而生，明天的用户是 Agent。
+     │ 你让 Agent 把这张图的水印去掉，它会给你三段建议，然后让你自己去点「滤镜 → 修复 → 内容识别填充」。
 CSDN │ ## 一句话说清楚：CLI-Anything 是什么
      │ 一条命令把任意 GUI 软件变成 Agent 可调用的 CLI。
+知乎 │ 结论先行：它解决的是「软件没有 API 但 Agent 要用」这个真问题，做法是把 GUI 操作映射成 CLI。
 小红 │ 让 AI 直接指挥 GIMP            ← 标题
      │ 一个绕不过去的场景              ← 副标题
      │ 你让 Agent 把这张图的水印去掉，它会给你三段建议，然后让你自己去点「滤镜 → 修复 → 内容识别填充」。
 ```
-
-实测段写的是用仓库自带演示片跑中英双语字幕：第一版字号压到画面边缘，把字号和底部边距调小之后才正常——卡壳的地方也照写，不写成软文。
 
 <a href="docs/showcase/case2-cli-wechat.jpg"><img src="docs/showcase/case2-cli-thumb.jpg" width="360" alt="CLI-Anything 公众号成品整页"></a>
 
