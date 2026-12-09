@@ -245,6 +245,12 @@ node skill/scripts/publish.mjs --pkg dist/<包名> --platform wechat --mode draf
     └── README.md             # 各阶段实测日志与踩坑
 ```
 
+## 后续改进
+
+- **阶段一要从「开源化」扩成「素材补全」**。现在 01 默认手上有个仓库：扫描项目、补 README/LICENSE/CI。原料退化成一句想法、一个观点、一张图时，没有仓库可扫，这一步基本空转，后面写出来的稿子也就撑不住。计划补三件事——素材清单（手上有什么、缺什么）、缺口追问（哪几个事实必须问用户，哪几个能自己查）、事实台账（把散落说法收敛成可引用的条目供阶段二取用）。这是流程缺口，不是加个参数能解决的。
+- **观念类素材的第一人称段要有来源约束**。想法、观点没有实测记录时，`[experience]` 容易滑向编造，需要一条「必须来自用户真实经历，否则降级为推理段」的规则，并让校验器认得出两者。
+- **profiles 只覆盖了五个平台**。GitHub Pages 与 B 站专栏还没有机器可读规则，目前靠通用渲染兜底。
+
 ## 贡献
 
 见 [CONTRIBUTING.md](CONTRIBUTING.md)。提交前请跑 `node skill/scripts/check-packages.mjs demo/dist-real/port-site-csdn`，输出必须 `0 失败`。

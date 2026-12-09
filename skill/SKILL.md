@@ -27,6 +27,8 @@ node scripts/opensourceize.mjs --project <项目> --license MIT --apply  # 真�
 
 细节：`references/opensource-playbook.md`
 
+> **已知缺口（待补，见 CHANGELOG Planned）**：本阶段默认手上有仓库。原料只有一句想法、一个观点、一张图时没有可扫的项目，这里会空转，直接进阶段二容易写出缺事实的稿子。暂时的人工兜底：先明确列出「手上已有什么」与「还缺什么」，缺的事实向用户确认，不要自行补写；等「素材补全」流程落地后再自动化。
+
 ## 阶段二：物料化
 
 ```bash
