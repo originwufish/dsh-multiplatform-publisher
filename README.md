@@ -78,7 +78,10 @@ CSDN │ ## 一句话说清楚：CLI-Anything 是什么
 
 ### 公众号成品长什么样
 
-下面两张是 `wechat/preview.html` 的整页截图（430px 手机宽度，未裁切、未修图），左边 Anatomy，右边 CLI-Anything：
+下面两张是 `wechat/preview.html` 的整页截图（430px 手机宽度，未裁切、未修图），左边 Anatomy，右边 CLI-Anything。整页太长，默认折叠：
+
+<details>
+<summary>展开两张整页长图</summary>
 
 <table>
 <tr>
@@ -88,6 +91,8 @@ CSDN │ ## 一句话说清楚：CLI-Anything 是什么
 <tr><td align="center">Anatomy · 1918 字 · 3 图</td><td align="center">CLI-Anything · 1551 字 · 3 图</td></tr>
 </table>
 
+</details>
+
 标题、浅绿摘要框、深绿竖线小标题、正文插图、图注，都是 HTML 里真实渲染的结果——粘进公众号编辑器就是这个样子。小红书那套（封面卡 / 内容卡 / 实拍卡）是另一种物料，在 `demo/dist-full/<包名>/xhs/screens/` 里，01→06 顺序上传。
 
 想逐篇翻，跑一句生成导航页：
@@ -96,7 +101,7 @@ CSDN │ ## 一句话说清楚：CLI-Anything 是什么
 node skill/scripts/build-nav.mjs demo/dist-full     # 生成 demo/dist-full/预览导航.html
 ```
 
-点开就能跳四个项目 × 五个平台；`wechat/article.html` 是全选复制粘进公众号编辑器的版本。
+导航页里公众号是缩略图，点一下弹窗看整页（Esc 关闭），右侧按钮直接打开各平台文件。
 
 五个平台拼成一份可读稿也支持：加 `--bundle` 会额外产出 `<包名>-五平台成稿.md`，图片 data URI 内嵌，发给谁都能直接看，不会裂图。
 
