@@ -78,20 +78,15 @@ CSDN │ ## 一句话说清楚：CLI-Anything 是什么
 
 ### 公众号成品长什么样
 
-下面两张是 `wechat/preview.html` 的整页截图（430px 手机宽度，未裁切、未修图），左边 Anatomy，右边 CLI-Anything。整页太长，默认折叠：
-
-<details>
-<summary>展开两张整页长图</summary>
+下面两张是 `wechat/preview.html` 的整页截图（430px 手机宽度，未裁切、未修图），左边 Anatomy，右边 CLI-Anything。整页太长，这里只放首屏缩略图，点图看完整版：
 
 <table>
 <tr>
-<td align="center"><img src="docs/showcase/wechat-anatomy.jpg" width="330"></td>
-<td align="center"><img src="docs/showcase/wechat-cli-anything.jpg" width="330"></td>
+<td align="center"><a href="docs/showcase/wechat-anatomy.jpg"><img src="docs/showcase/thumb-anatomy.jpg" width="330"></a></td>
+<td align="center"><a href="docs/showcase/wechat-cli-anything.jpg"><img src="docs/showcase/thumb-cli-anything.jpg" width="330"></a></td>
 </tr>
-<tr><td align="center">Anatomy · 1918 字 · 3 图</td><td align="center">CLI-Anything · 1551 字 · 3 图</td></tr>
+<tr><td align="center">Anatomy · 1918 字 · 点图看整页</td><td align="center">CLI-Anything · 1551 字 · 点图看整页</td></tr>
 </table>
-
-</details>
 
 标题、浅绿摘要框、深绿竖线小标题、正文插图、图注，都是 HTML 里真实渲染的结果——粘进公众号编辑器就是这个样子。小红书那套（封面卡 / 内容卡 / 实拍卡）是另一种物料，在 `demo/dist-full/<包名>/xhs/screens/` 里，01→06 顺序上传。
 
